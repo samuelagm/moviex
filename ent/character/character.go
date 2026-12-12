@@ -2,6 +2,11 @@
 
 package character
 
+import (
+	"entgo.io/ent/dialect/sql"
+	"entgo.io/ent/dialect/sql/sqlgraph"
+)
+
 const (
 	// Label holds the string label denoting the character type in the database.
 	Label = "character"
@@ -79,3 +84,87 @@ var (
 	// DefaultName holds the default value on creation for the "name" field.
 	DefaultName string
 )
+
+// OrderOption defines the ordering options for the Character queries.
+type OrderOption func(*sql.Selector)
+
+// ByID orders the results by the id field.
+func ByID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldID, opts...).ToFunc()
+}
+
+// ByName orders the results by the name field.
+func ByName(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldName, opts...).ToFunc()
+}
+
+// ByHeight orders the results by the height field.
+func ByHeight(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldHeight, opts...).ToFunc()
+}
+
+// ByMass orders the results by the mass field.
+func ByMass(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldMass, opts...).ToFunc()
+}
+
+// ByHairColor orders the results by the hair_color field.
+func ByHairColor(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldHairColor, opts...).ToFunc()
+}
+
+// BySkinColor orders the results by the skin_color field.
+func BySkinColor(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSkinColor, opts...).ToFunc()
+}
+
+// ByEyeColor orders the results by the eye_color field.
+func ByEyeColor(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldEyeColor, opts...).ToFunc()
+}
+
+// ByBirthYear orders the results by the birth_year field.
+func ByBirthYear(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldBirthYear, opts...).ToFunc()
+}
+
+// ByGender orders the results by the gender field.
+func ByGender(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldGender, opts...).ToFunc()
+}
+
+// ByCreated orders the results by the created field.
+func ByCreated(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCreated, opts...).ToFunc()
+}
+
+// ByEdited orders the results by the edited field.
+func ByEdited(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldEdited, opts...).ToFunc()
+}
+
+// ByURL orders the results by the url field.
+func ByURL(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldURL, opts...).ToFunc()
+}
+
+// ByFilmCount orders the results by film count.
+func ByFilmCount(opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborsCount(s, newFilmStep(), opts...)
+	}
+}
+
+// ByFilm orders the results by film terms.
+func ByFilm(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newFilmStep(), append([]sql.OrderTerm{term}, terms...)...)
+	}
+}
+func newFilmStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(FilmInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.M2M, true, FilmTable, FilmPrimaryKey...),
+	)
+}

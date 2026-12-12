@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/samuelagm/moviex/ent/comment"
 	"github.com/samuelagm/moviex/ent/movie"
@@ -29,6 +30,7 @@ type Comment struct {
 	// The values are being populated by the CommentQuery when eager-loading is set.
 	Edges          CommentEdges `json:"edges"`
 	movie_comments *int
+	selectValues   sql.SelectValues
 }
 
 // CommentEdges holds the relations/edges for other nodes in the graph.
@@ -43,19 +45,17 @@ type CommentEdges struct {
 // FilmOrErr returns the Film value or an error if the edge
 // was not loaded in eager-loading, or loaded but was not found.
 func (e CommentEdges) FilmOrErr() (*Movie, error) {
-	if e.loadedTypes[0] {
-		if e.Film == nil {
-			// Edge was loaded but was not found.
-			return nil, &NotFoundError{label: movie.Label}
-		}
+	if e.Film != nil {
 		return e.Film, nil
+	} else if e.loadedTypes[0] {
+		return nil, &NotFoundError{label: movie.Label}
 	}
 	return nil, &NotLoadedError{edge: "film"}
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
-func (*Comment) scanValues(columns []string) ([]interface{}, error) {
-	values := make([]interface{}, len(columns))
+func (*Comment) scanValues(columns []string) ([]any, error) {
+	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
 		case comment.FieldID:
@@ -67,7 +67,7 @@ func (*Comment) scanValues(columns []string) ([]interface{}, error) {
 		case comment.ForeignKeys[0]: // movie_comments
 			values[i] = new(sql.NullInt64)
 		default:
-			return nil, fmt.Errorf("unexpected column %q for type Comment", columns[i])
+			values[i] = new(sql.UnknownType)
 		}
 	}
 	return values, nil
@@ -75,7 +75,7 @@ func (*Comment) scanValues(columns []string) ([]interface{}, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Comment fields.
-func (c *Comment) assignValues(columns []string, values []interface{}) error {
+func (_m *Comment) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -86,91 +86,93 @@ func (c *Comment) assignValues(columns []string, values []interface{}) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			c.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case comment.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
-				c.Name = value.String
+				_m.Name = value.String
 			}
 		case comment.FieldText:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field text", values[i])
 			} else if value.Valid {
-				c.Text = value.String
+				_m.Text = value.String
 			}
 		case comment.FieldIP:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field ip", values[i])
 			} else if value.Valid {
-				c.IP = value.String
+				_m.IP = value.String
 			}
 		case comment.FieldCreated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created", values[i])
 			} else if value.Valid {
-				c.Created = value.Time
+				_m.Created = value.Time
 			}
 		case comment.ForeignKeys[0]:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for edge-field movie_comments", value)
 			} else if value.Valid {
-				c.movie_comments = new(int)
-				*c.movie_comments = int(value.Int64)
+				_m.movie_comments = new(int)
+				*_m.movie_comments = int(value.Int64)
 			}
+		default:
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
 }
 
+// Value returns the ent.Value that was dynamically selected and assigned to the Comment.
+// This includes values selected through modifiers, order, etc.
+func (_m *Comment) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
+}
+
 // QueryFilm queries the "film" edge of the Comment entity.
-func (c *Comment) QueryFilm() *MovieQuery {
-	return (&CommentClient{config: c.config}).QueryFilm(c)
+func (_m *Comment) QueryFilm() *MovieQuery {
+	return NewCommentClient(_m.config).QueryFilm(_m)
 }
 
 // Update returns a builder for updating this Comment.
 // Note that you need to call Comment.Unwrap() before calling this method if this Comment
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (c *Comment) Update() *CommentUpdateOne {
-	return (&CommentClient{config: c.config}).UpdateOne(c)
+func (_m *Comment) Update() *CommentUpdateOne {
+	return NewCommentClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Comment entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (c *Comment) Unwrap() *Comment {
-	_tx, ok := c.config.driver.(*txDriver)
+func (_m *Comment) Unwrap() *Comment {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Comment is not a transactional entity")
 	}
-	c.config.driver = _tx.drv
-	return c
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (c *Comment) String() string {
+func (_m *Comment) String() string {
 	var builder strings.Builder
 	builder.WriteString("Comment(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", c.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("name=")
-	builder.WriteString(c.Name)
+	builder.WriteString(_m.Name)
 	builder.WriteString(", ")
 	builder.WriteString("text=")
-	builder.WriteString(c.Text)
+	builder.WriteString(_m.Text)
 	builder.WriteString(", ")
 	builder.WriteString("ip=")
-	builder.WriteString(c.IP)
+	builder.WriteString(_m.IP)
 	builder.WriteString(", ")
 	builder.WriteString("created=")
-	builder.WriteString(c.Created.Format(time.ANSIC))
+	builder.WriteString(_m.Created.Format(time.ANSIC))
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // Comments is a parsable slice of Comment.
 type Comments []*Comment
-
-func (c Comments) config(cfg config) {
-	for _i := range c {
-		c[_i].config = cfg
-	}
-}

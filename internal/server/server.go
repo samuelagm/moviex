@@ -10,6 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/samuelagm/moviex/docs"
 	"github.com/samuelagm/moviex/ent"
+	"github.com/samuelagm/moviex/internal/database"
 	apitypes "github.com/samuelagm/moviex/internal/api/types"
 	"github.com/samuelagm/moviex/internal/auth"
 	swaggerfiles "github.com/swaggo/files"
@@ -29,7 +30,7 @@ func Listen(ctx context.Context, dbClient *ent.Client) {
 	env1 := os.Getenv("ENV_1")
 	sec1 := os.Getenv("SEC_1")
 	log.Printf("ENV_1=%s SEC_1=%s", env1, sec1)
-	healthMessage := fmt.Sprintf("Alive and Well 35 | ENV_1=%s SEC_1=%s", env1, sec1)
+	healthMessage := fmt.Sprintf("Alive and Well 35 | db=%s | ENV_1=%s SEC_1=%s", database.Backend, env1, sec1)
 
 	r.GET("/", func(ctx *gin.Context) {
 		ctx.String(http.StatusOK, fmt.Sprintf("Welcome, see: /api/v1/docs/index.html. %s", healthMessage))

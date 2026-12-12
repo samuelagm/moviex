@@ -7,16 +7,17 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"reflect"
 
 	"github.com/samuelagm/moviex/ent/migrate"
 
-	"github.com/samuelagm/moviex/ent/character"
-	"github.com/samuelagm/moviex/ent/comment"
-	"github.com/samuelagm/moviex/ent/movie"
-
+	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"github.com/samuelagm/moviex/ent/character"
+	"github.com/samuelagm/moviex/ent/comment"
+	"github.com/samuelagm/moviex/ent/movie"
 )
 
 // Client is the client that holds all ent builders.
@@ -34,9 +35,7 @@ type Client struct {
 
 // NewClient creates a new client configured with the given options.
 func NewClient(opts ...Option) *Client {
-	cfg := config{log: log.Println, hooks: &hooks{}}
-	cfg.options(opts...)
-	client := &Client{config: cfg}
+	client := &Client{config: newConfig(opts...)}
 	client.init()
 	return client
 }
@@ -46,6 +45,62 @@ func (c *Client) init() {
 	c.Character = NewCharacterClient(c.config)
 	c.Comment = NewCommentClient(c.config)
 	c.Movie = NewMovieClient(c.config)
+}
+
+type (
+	// config is the configuration for the client and its builder.
+	config struct {
+		// driver used for executing database requests.
+		driver dialect.Driver
+		// debug enable a debug logging.
+		debug bool
+		// log used for logging on debug mode.
+		log func(...any)
+		// hooks to execute on mutations.
+		hooks *hooks
+		// interceptors to execute on queries.
+		inters *inters
+	}
+	// Option function to configure the client.
+	Option func(*config)
+)
+
+// newConfig creates a new config for the client.
+func newConfig(opts ...Option) config {
+	cfg := config{log: log.Println, hooks: &hooks{}, inters: &inters{}}
+	cfg.options(opts...)
+	return cfg
+}
+
+// options applies the options on the config object.
+func (c *config) options(opts ...Option) {
+	for _, opt := range opts {
+		opt(c)
+	}
+	if c.debug {
+		c.driver = dialect.Debug(c.driver, c.log)
+	}
+}
+
+// Debug enables debug logging on the ent.Driver.
+func Debug() Option {
+	return func(c *config) {
+		c.debug = true
+	}
+}
+
+// Log sets the logging function for debug mode.
+func Log(fn func(...any)) Option {
+	return func(c *config) {
+		c.log = fn
+	}
+}
+
+// Driver configures the client driver.
+func Driver(driver dialect.Driver) Option {
+	return func(c *config) {
+		c.driver = driver
+	}
 }
 
 // Open opens a database/sql.DB specified by the driver name and
@@ -64,11 +119,14 @@ func Open(driverName, dataSourceName string, options ...Option) (*Client, error)
 	}
 }
 
+// ErrTxStarted is returned when trying to start a new transaction from a transactional client.
+var ErrTxStarted = errors.New("ent: cannot start a transaction within a transaction")
+
 // Tx returns a new transactional client. The provided context
 // is used until the transaction is committed or rolled back.
 func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 	if _, ok := c.driver.(*txDriver); ok {
-		return nil, errors.New("ent: cannot start a transaction within a transaction")
+		return nil, ErrTxStarted
 	}
 	tx, err := newTx(ctx, c.driver)
 	if err != nil {
@@ -113,7 +171,6 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 //		Character.
 //		Query().
 //		Count(ctx)
-//
 func (c *Client) Debug() *Client {
 	if c.debug {
 		return c
@@ -138,6 +195,28 @@ func (c *Client) Use(hooks ...Hook) {
 	c.Movie.Use(hooks...)
 }
 
+// Intercept adds the query interceptors to all the entity clients.
+// In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
+func (c *Client) Intercept(interceptors ...Interceptor) {
+	c.Character.Intercept(interceptors...)
+	c.Comment.Intercept(interceptors...)
+	c.Movie.Intercept(interceptors...)
+}
+
+// Mutate implements the ent.Mutator interface.
+func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
+	switch m := m.(type) {
+	case *CharacterMutation:
+		return c.Character.mutate(ctx, m)
+	case *CommentMutation:
+		return c.Comment.mutate(ctx, m)
+	case *MovieMutation:
+		return c.Movie.mutate(ctx, m)
+	default:
+		return nil, fmt.Errorf("ent: unknown mutation type %T", m)
+	}
+}
+
 // CharacterClient is a client for the Character schema.
 type CharacterClient struct {
 	config
@@ -154,6 +233,12 @@ func (c *CharacterClient) Use(hooks ...Hook) {
 	c.hooks.Character = append(c.hooks.Character, hooks...)
 }
 
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `character.Intercept(f(g(h())))`.
+func (c *CharacterClient) Intercept(interceptors ...Interceptor) {
+	c.inters.Character = append(c.inters.Character, interceptors...)
+}
+
 // Create returns a builder for creating a Character entity.
 func (c *CharacterClient) Create() *CharacterCreate {
 	mutation := newCharacterMutation(c.config, OpCreate)
@@ -165,6 +250,21 @@ func (c *CharacterClient) CreateBulk(builders ...*CharacterCreate) *CharacterCre
 	return &CharacterCreateBulk{config: c.config, builders: builders}
 }
 
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *CharacterClient) MapCreateBulk(slice any, setFunc func(*CharacterCreate, int)) *CharacterCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &CharacterCreateBulk{err: fmt.Errorf("calling to CharacterClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*CharacterCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &CharacterCreateBulk{config: c.config, builders: builders}
+}
+
 // Update returns an update builder for Character.
 func (c *CharacterClient) Update() *CharacterUpdate {
 	mutation := newCharacterMutation(c.config, OpUpdate)
@@ -172,8 +272,8 @@ func (c *CharacterClient) Update() *CharacterUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *CharacterClient) UpdateOne(ch *Character) *CharacterUpdateOne {
-	mutation := newCharacterMutation(c.config, OpUpdateOne, withCharacter(ch))
+func (c *CharacterClient) UpdateOne(_m *Character) *CharacterUpdateOne {
+	mutation := newCharacterMutation(c.config, OpUpdateOne, withCharacter(_m))
 	return &CharacterUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -190,11 +290,11 @@ func (c *CharacterClient) Delete() *CharacterDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *CharacterClient) DeleteOne(ch *Character) *CharacterDeleteOne {
-	return c.DeleteOneID(ch.ID)
+func (c *CharacterClient) DeleteOne(_m *Character) *CharacterDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
-// DeleteOne returns a builder for deleting the given entity by its id.
+// DeleteOneID returns a builder for deleting the given entity by its id.
 func (c *CharacterClient) DeleteOneID(id int) *CharacterDeleteOne {
 	builder := c.Delete().Where(character.ID(id))
 	builder.mutation.id = &id
@@ -206,6 +306,8 @@ func (c *CharacterClient) DeleteOneID(id int) *CharacterDeleteOne {
 func (c *CharacterClient) Query() *CharacterQuery {
 	return &CharacterQuery{
 		config: c.config,
+		ctx:    &QueryContext{Type: TypeCharacter},
+		inters: c.Interceptors(),
 	}
 }
 
@@ -224,16 +326,16 @@ func (c *CharacterClient) GetX(ctx context.Context, id int) *Character {
 }
 
 // QueryFilm queries the film edge of a Character.
-func (c *CharacterClient) QueryFilm(ch *Character) *MovieQuery {
-	query := &MovieQuery{config: c.config}
-	query.path = func(ctx context.Context) (fromV *sql.Selector, _ error) {
-		id := ch.ID
+func (c *CharacterClient) QueryFilm(_m *Character) *MovieQuery {
+	query := (&MovieClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(character.Table, character.FieldID, id),
 			sqlgraph.To(movie.Table, movie.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, character.FilmTable, character.FilmPrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(ch.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -242,6 +344,26 @@ func (c *CharacterClient) QueryFilm(ch *Character) *MovieQuery {
 // Hooks returns the client hooks.
 func (c *CharacterClient) Hooks() []Hook {
 	return c.hooks.Character
+}
+
+// Interceptors returns the client interceptors.
+func (c *CharacterClient) Interceptors() []Interceptor {
+	return c.inters.Character
+}
+
+func (c *CharacterClient) mutate(ctx context.Context, m *CharacterMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&CharacterCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&CharacterUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&CharacterUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&CharacterDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown Character mutation op: %q", m.Op())
+	}
 }
 
 // CommentClient is a client for the Comment schema.
@@ -260,6 +382,12 @@ func (c *CommentClient) Use(hooks ...Hook) {
 	c.hooks.Comment = append(c.hooks.Comment, hooks...)
 }
 
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `comment.Intercept(f(g(h())))`.
+func (c *CommentClient) Intercept(interceptors ...Interceptor) {
+	c.inters.Comment = append(c.inters.Comment, interceptors...)
+}
+
 // Create returns a builder for creating a Comment entity.
 func (c *CommentClient) Create() *CommentCreate {
 	mutation := newCommentMutation(c.config, OpCreate)
@@ -271,6 +399,21 @@ func (c *CommentClient) CreateBulk(builders ...*CommentCreate) *CommentCreateBul
 	return &CommentCreateBulk{config: c.config, builders: builders}
 }
 
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *CommentClient) MapCreateBulk(slice any, setFunc func(*CommentCreate, int)) *CommentCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &CommentCreateBulk{err: fmt.Errorf("calling to CommentClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*CommentCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &CommentCreateBulk{config: c.config, builders: builders}
+}
+
 // Update returns an update builder for Comment.
 func (c *CommentClient) Update() *CommentUpdate {
 	mutation := newCommentMutation(c.config, OpUpdate)
@@ -278,8 +421,8 @@ func (c *CommentClient) Update() *CommentUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *CommentClient) UpdateOne(co *Comment) *CommentUpdateOne {
-	mutation := newCommentMutation(c.config, OpUpdateOne, withComment(co))
+func (c *CommentClient) UpdateOne(_m *Comment) *CommentUpdateOne {
+	mutation := newCommentMutation(c.config, OpUpdateOne, withComment(_m))
 	return &CommentUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -296,11 +439,11 @@ func (c *CommentClient) Delete() *CommentDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *CommentClient) DeleteOne(co *Comment) *CommentDeleteOne {
-	return c.DeleteOneID(co.ID)
+func (c *CommentClient) DeleteOne(_m *Comment) *CommentDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
-// DeleteOne returns a builder for deleting the given entity by its id.
+// DeleteOneID returns a builder for deleting the given entity by its id.
 func (c *CommentClient) DeleteOneID(id int) *CommentDeleteOne {
 	builder := c.Delete().Where(comment.ID(id))
 	builder.mutation.id = &id
@@ -312,6 +455,8 @@ func (c *CommentClient) DeleteOneID(id int) *CommentDeleteOne {
 func (c *CommentClient) Query() *CommentQuery {
 	return &CommentQuery{
 		config: c.config,
+		ctx:    &QueryContext{Type: TypeComment},
+		inters: c.Interceptors(),
 	}
 }
 
@@ -330,16 +475,16 @@ func (c *CommentClient) GetX(ctx context.Context, id int) *Comment {
 }
 
 // QueryFilm queries the film edge of a Comment.
-func (c *CommentClient) QueryFilm(co *Comment) *MovieQuery {
-	query := &MovieQuery{config: c.config}
-	query.path = func(ctx context.Context) (fromV *sql.Selector, _ error) {
-		id := co.ID
+func (c *CommentClient) QueryFilm(_m *Comment) *MovieQuery {
+	query := (&MovieClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(comment.Table, comment.FieldID, id),
 			sqlgraph.To(movie.Table, movie.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, comment.FilmTable, comment.FilmColumn),
 		)
-		fromV = sqlgraph.Neighbors(co.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -348,6 +493,26 @@ func (c *CommentClient) QueryFilm(co *Comment) *MovieQuery {
 // Hooks returns the client hooks.
 func (c *CommentClient) Hooks() []Hook {
 	return c.hooks.Comment
+}
+
+// Interceptors returns the client interceptors.
+func (c *CommentClient) Interceptors() []Interceptor {
+	return c.inters.Comment
+}
+
+func (c *CommentClient) mutate(ctx context.Context, m *CommentMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&CommentCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&CommentUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&CommentUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&CommentDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown Comment mutation op: %q", m.Op())
+	}
 }
 
 // MovieClient is a client for the Movie schema.
@@ -366,6 +531,12 @@ func (c *MovieClient) Use(hooks ...Hook) {
 	c.hooks.Movie = append(c.hooks.Movie, hooks...)
 }
 
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `movie.Intercept(f(g(h())))`.
+func (c *MovieClient) Intercept(interceptors ...Interceptor) {
+	c.inters.Movie = append(c.inters.Movie, interceptors...)
+}
+
 // Create returns a builder for creating a Movie entity.
 func (c *MovieClient) Create() *MovieCreate {
 	mutation := newMovieMutation(c.config, OpCreate)
@@ -377,6 +548,21 @@ func (c *MovieClient) CreateBulk(builders ...*MovieCreate) *MovieCreateBulk {
 	return &MovieCreateBulk{config: c.config, builders: builders}
 }
 
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *MovieClient) MapCreateBulk(slice any, setFunc func(*MovieCreate, int)) *MovieCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &MovieCreateBulk{err: fmt.Errorf("calling to MovieClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*MovieCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &MovieCreateBulk{config: c.config, builders: builders}
+}
+
 // Update returns an update builder for Movie.
 func (c *MovieClient) Update() *MovieUpdate {
 	mutation := newMovieMutation(c.config, OpUpdate)
@@ -384,8 +570,8 @@ func (c *MovieClient) Update() *MovieUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *MovieClient) UpdateOne(m *Movie) *MovieUpdateOne {
-	mutation := newMovieMutation(c.config, OpUpdateOne, withMovie(m))
+func (c *MovieClient) UpdateOne(_m *Movie) *MovieUpdateOne {
+	mutation := newMovieMutation(c.config, OpUpdateOne, withMovie(_m))
 	return &MovieUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -402,11 +588,11 @@ func (c *MovieClient) Delete() *MovieDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *MovieClient) DeleteOne(m *Movie) *MovieDeleteOne {
-	return c.DeleteOneID(m.ID)
+func (c *MovieClient) DeleteOne(_m *Movie) *MovieDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
-// DeleteOne returns a builder for deleting the given entity by its id.
+// DeleteOneID returns a builder for deleting the given entity by its id.
 func (c *MovieClient) DeleteOneID(id int) *MovieDeleteOne {
 	builder := c.Delete().Where(movie.ID(id))
 	builder.mutation.id = &id
@@ -418,6 +604,8 @@ func (c *MovieClient) DeleteOneID(id int) *MovieDeleteOne {
 func (c *MovieClient) Query() *MovieQuery {
 	return &MovieQuery{
 		config: c.config,
+		ctx:    &QueryContext{Type: TypeMovie},
+		inters: c.Interceptors(),
 	}
 }
 
@@ -436,32 +624,32 @@ func (c *MovieClient) GetX(ctx context.Context, id int) *Movie {
 }
 
 // QueryPeople queries the people edge of a Movie.
-func (c *MovieClient) QueryPeople(m *Movie) *CharacterQuery {
-	query := &CharacterQuery{config: c.config}
-	query.path = func(ctx context.Context) (fromV *sql.Selector, _ error) {
-		id := m.ID
+func (c *MovieClient) QueryPeople(_m *Movie) *CharacterQuery {
+	query := (&CharacterClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(movie.Table, movie.FieldID, id),
 			sqlgraph.To(character.Table, character.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, false, movie.PeopleTable, movie.PeoplePrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(m.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryComments queries the comments edge of a Movie.
-func (c *MovieClient) QueryComments(m *Movie) *CommentQuery {
-	query := &CommentQuery{config: c.config}
-	query.path = func(ctx context.Context) (fromV *sql.Selector, _ error) {
-		id := m.ID
+func (c *MovieClient) QueryComments(_m *Movie) *CommentQuery {
+	query := (&CommentClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(movie.Table, movie.FieldID, id),
 			sqlgraph.To(comment.Table, comment.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, movie.CommentsTable, movie.CommentsColumn),
 		)
-		fromV = sqlgraph.Neighbors(m.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -471,3 +659,33 @@ func (c *MovieClient) QueryComments(m *Movie) *CommentQuery {
 func (c *MovieClient) Hooks() []Hook {
 	return c.hooks.Movie
 }
+
+// Interceptors returns the client interceptors.
+func (c *MovieClient) Interceptors() []Interceptor {
+	return c.inters.Movie
+}
+
+func (c *MovieClient) mutate(ctx context.Context, m *MovieMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&MovieCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&MovieUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&MovieUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&MovieDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown Movie mutation op: %q", m.Op())
+	}
+}
+
+// hooks and interceptors per client, for fast access.
+type (
+	hooks struct {
+		Character, Comment, Movie []ent.Hook
+	}
+	inters struct {
+		Character, Comment, Movie []ent.Interceptor
+	}
+)

@@ -10,6 +10,7 @@ import (
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"entgo.io/ent/dialect/sql/sqljson"
 	"entgo.io/ent/schema/field"
 	"github.com/samuelagm/moviex/ent/character"
 	"github.com/samuelagm/moviex/ent/movie"
@@ -24,167 +25,226 @@ type CharacterUpdate struct {
 }
 
 // Where appends a list predicates to the CharacterUpdate builder.
-func (cu *CharacterUpdate) Where(ps ...predicate.Character) *CharacterUpdate {
-	cu.mutation.Where(ps...)
-	return cu
+func (_u *CharacterUpdate) Where(ps ...predicate.Character) *CharacterUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetName sets the "name" field.
-func (cu *CharacterUpdate) SetName(s string) *CharacterUpdate {
-	cu.mutation.SetName(s)
-	return cu
+func (_u *CharacterUpdate) SetName(v string) *CharacterUpdate {
+	_u.mutation.SetName(v)
+	return _u
 }
 
 // SetNillableName sets the "name" field if the given value is not nil.
-func (cu *CharacterUpdate) SetNillableName(s *string) *CharacterUpdate {
-	if s != nil {
-		cu.SetName(*s)
+func (_u *CharacterUpdate) SetNillableName(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetName(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHeight sets the "height" field.
-func (cu *CharacterUpdate) SetHeight(s string) *CharacterUpdate {
-	cu.mutation.SetHeight(s)
-	return cu
+func (_u *CharacterUpdate) SetHeight(v string) *CharacterUpdate {
+	_u.mutation.SetHeight(v)
+	return _u
+}
+
+// SetNillableHeight sets the "height" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableHeight(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetHeight(*v)
+	}
+	return _u
 }
 
 // SetMass sets the "mass" field.
-func (cu *CharacterUpdate) SetMass(s string) *CharacterUpdate {
-	cu.mutation.SetMass(s)
-	return cu
+func (_u *CharacterUpdate) SetMass(v string) *CharacterUpdate {
+	_u.mutation.SetMass(v)
+	return _u
+}
+
+// SetNillableMass sets the "mass" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableMass(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetMass(*v)
+	}
+	return _u
 }
 
 // SetHairColor sets the "hair_color" field.
-func (cu *CharacterUpdate) SetHairColor(s string) *CharacterUpdate {
-	cu.mutation.SetHairColor(s)
-	return cu
+func (_u *CharacterUpdate) SetHairColor(v string) *CharacterUpdate {
+	_u.mutation.SetHairColor(v)
+	return _u
+}
+
+// SetNillableHairColor sets the "hair_color" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableHairColor(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetHairColor(*v)
+	}
+	return _u
 }
 
 // SetSkinColor sets the "skin_color" field.
-func (cu *CharacterUpdate) SetSkinColor(s string) *CharacterUpdate {
-	cu.mutation.SetSkinColor(s)
-	return cu
+func (_u *CharacterUpdate) SetSkinColor(v string) *CharacterUpdate {
+	_u.mutation.SetSkinColor(v)
+	return _u
+}
+
+// SetNillableSkinColor sets the "skin_color" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableSkinColor(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetSkinColor(*v)
+	}
+	return _u
 }
 
 // SetEyeColor sets the "eye_color" field.
-func (cu *CharacterUpdate) SetEyeColor(s string) *CharacterUpdate {
-	cu.mutation.SetEyeColor(s)
-	return cu
+func (_u *CharacterUpdate) SetEyeColor(v string) *CharacterUpdate {
+	_u.mutation.SetEyeColor(v)
+	return _u
+}
+
+// SetNillableEyeColor sets the "eye_color" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableEyeColor(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetEyeColor(*v)
+	}
+	return _u
 }
 
 // SetBirthYear sets the "birth_year" field.
-func (cu *CharacterUpdate) SetBirthYear(s string) *CharacterUpdate {
-	cu.mutation.SetBirthYear(s)
-	return cu
+func (_u *CharacterUpdate) SetBirthYear(v string) *CharacterUpdate {
+	_u.mutation.SetBirthYear(v)
+	return _u
+}
+
+// SetNillableBirthYear sets the "birth_year" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableBirthYear(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetBirthYear(*v)
+	}
+	return _u
 }
 
 // SetGender sets the "gender" field.
-func (cu *CharacterUpdate) SetGender(s string) *CharacterUpdate {
-	cu.mutation.SetGender(s)
-	return cu
+func (_u *CharacterUpdate) SetGender(v string) *CharacterUpdate {
+	_u.mutation.SetGender(v)
+	return _u
+}
+
+// SetNillableGender sets the "gender" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableGender(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetGender(*v)
+	}
+	return _u
 }
 
 // SetFilms sets the "films" field.
-func (cu *CharacterUpdate) SetFilms(s []string) *CharacterUpdate {
-	cu.mutation.SetFilms(s)
-	return cu
+func (_u *CharacterUpdate) SetFilms(v []string) *CharacterUpdate {
+	_u.mutation.SetFilms(v)
+	return _u
+}
+
+// AppendFilms appends value to the "films" field.
+func (_u *CharacterUpdate) AppendFilms(v []string) *CharacterUpdate {
+	_u.mutation.AppendFilms(v)
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (cu *CharacterUpdate) SetCreated(t time.Time) *CharacterUpdate {
-	cu.mutation.SetCreated(t)
-	return cu
+func (_u *CharacterUpdate) SetCreated(v time.Time) *CharacterUpdate {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableCreated(v *time.Time) *CharacterUpdate {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetEdited sets the "edited" field.
-func (cu *CharacterUpdate) SetEdited(t time.Time) *CharacterUpdate {
-	cu.mutation.SetEdited(t)
-	return cu
+func (_u *CharacterUpdate) SetEdited(v time.Time) *CharacterUpdate {
+	_u.mutation.SetEdited(v)
+	return _u
+}
+
+// SetNillableEdited sets the "edited" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableEdited(v *time.Time) *CharacterUpdate {
+	if v != nil {
+		_u.SetEdited(*v)
+	}
+	return _u
 }
 
 // SetURL sets the "url" field.
-func (cu *CharacterUpdate) SetURL(s string) *CharacterUpdate {
-	cu.mutation.SetURL(s)
-	return cu
+func (_u *CharacterUpdate) SetURL(v string) *CharacterUpdate {
+	_u.mutation.SetURL(v)
+	return _u
+}
+
+// SetNillableURL sets the "url" field if the given value is not nil.
+func (_u *CharacterUpdate) SetNillableURL(v *string) *CharacterUpdate {
+	if v != nil {
+		_u.SetURL(*v)
+	}
+	return _u
 }
 
 // AddFilmIDs adds the "film" edge to the Movie entity by IDs.
-func (cu *CharacterUpdate) AddFilmIDs(ids ...int) *CharacterUpdate {
-	cu.mutation.AddFilmIDs(ids...)
-	return cu
+func (_u *CharacterUpdate) AddFilmIDs(ids ...int) *CharacterUpdate {
+	_u.mutation.AddFilmIDs(ids...)
+	return _u
 }
 
 // AddFilm adds the "film" edges to the Movie entity.
-func (cu *CharacterUpdate) AddFilm(m ...*Movie) *CharacterUpdate {
-	ids := make([]int, len(m))
-	for i := range m {
-		ids[i] = m[i].ID
+func (_u *CharacterUpdate) AddFilm(v ...*Movie) *CharacterUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.AddFilmIDs(ids...)
+	return _u.AddFilmIDs(ids...)
 }
 
 // Mutation returns the CharacterMutation object of the builder.
-func (cu *CharacterUpdate) Mutation() *CharacterMutation {
-	return cu.mutation
+func (_u *CharacterUpdate) Mutation() *CharacterMutation {
+	return _u.mutation
 }
 
 // ClearFilm clears all "film" edges to the Movie entity.
-func (cu *CharacterUpdate) ClearFilm() *CharacterUpdate {
-	cu.mutation.ClearFilm()
-	return cu
+func (_u *CharacterUpdate) ClearFilm() *CharacterUpdate {
+	_u.mutation.ClearFilm()
+	return _u
 }
 
 // RemoveFilmIDs removes the "film" edge to Movie entities by IDs.
-func (cu *CharacterUpdate) RemoveFilmIDs(ids ...int) *CharacterUpdate {
-	cu.mutation.RemoveFilmIDs(ids...)
-	return cu
+func (_u *CharacterUpdate) RemoveFilmIDs(ids ...int) *CharacterUpdate {
+	_u.mutation.RemoveFilmIDs(ids...)
+	return _u
 }
 
 // RemoveFilm removes "film" edges to Movie entities.
-func (cu *CharacterUpdate) RemoveFilm(m ...*Movie) *CharacterUpdate {
-	ids := make([]int, len(m))
-	for i := range m {
-		ids[i] = m[i].ID
+func (_u *CharacterUpdate) RemoveFilm(v ...*Movie) *CharacterUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.RemoveFilmIDs(ids...)
+	return _u.RemoveFilmIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (cu *CharacterUpdate) Save(ctx context.Context) (int, error) {
-	var (
-		err      error
-		affected int
-	)
-	if len(cu.hooks) == 0 {
-		affected, err = cu.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*CharacterMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			cu.mutation = mutation
-			affected, err = cu.sqlSave(ctx)
-			mutation.done = true
-			return affected, err
-		})
-		for i := len(cu.hooks) - 1; i >= 0; i-- {
-			if cu.hooks[i] == nil {
-				return 0, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = cu.hooks[i](mut)
-		}
-		if _, err := mut.Mutate(ctx, cu.mutation); err != nil {
-			return 0, err
-		}
-	}
-	return affected, err
+func (_u *CharacterUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cu *CharacterUpdate) SaveX(ctx context.Context) int {
-	affected, err := cu.Save(ctx)
+func (_u *CharacterUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -192,121 +252,69 @@ func (cu *CharacterUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (cu *CharacterUpdate) Exec(ctx context.Context) error {
-	_, err := cu.Save(ctx)
+func (_u *CharacterUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cu *CharacterUpdate) ExecX(ctx context.Context) {
-	if err := cu.Exec(ctx); err != nil {
+func (_u *CharacterUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   character.Table,
-			Columns: character.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: character.FieldID,
-			},
-		},
-	}
-	if ps := cu.mutation.predicates; len(ps) > 0 {
+func (_u *CharacterUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	_spec := sqlgraph.NewUpdateSpec(character.Table, character.Columns, sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt))
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cu.mutation.Name(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldName,
+	if value, ok := _u.mutation.Name(); ok {
+		_spec.SetField(character.FieldName, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Height(); ok {
+		_spec.SetField(character.FieldHeight, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Mass(); ok {
+		_spec.SetField(character.FieldMass, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.HairColor(); ok {
+		_spec.SetField(character.FieldHairColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.SkinColor(); ok {
+		_spec.SetField(character.FieldSkinColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.EyeColor(); ok {
+		_spec.SetField(character.FieldEyeColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.BirthYear(); ok {
+		_spec.SetField(character.FieldBirthYear, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Gender(); ok {
+		_spec.SetField(character.FieldGender, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Films(); ok {
+		_spec.SetField(character.FieldFilms, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedFilms(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, character.FieldFilms, value)
 		})
 	}
-	if value, ok := cu.mutation.Height(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHeight,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(character.FieldCreated, field.TypeTime, value)
 	}
-	if value, ok := cu.mutation.Mass(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldMass,
-		})
+	if value, ok := _u.mutation.Edited(); ok {
+		_spec.SetField(character.FieldEdited, field.TypeTime, value)
 	}
-	if value, ok := cu.mutation.HairColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHairColor,
-		})
+	if value, ok := _u.mutation.URL(); ok {
+		_spec.SetField(character.FieldURL, field.TypeString, value)
 	}
-	if value, ok := cu.mutation.SkinColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldSkinColor,
-		})
-	}
-	if value, ok := cu.mutation.EyeColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldEyeColor,
-		})
-	}
-	if value, ok := cu.mutation.BirthYear(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldBirthYear,
-		})
-	}
-	if value, ok := cu.mutation.Gender(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldGender,
-		})
-	}
-	if value, ok := cu.mutation.Films(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeJSON,
-			Value:  value,
-			Column: character.FieldFilms,
-		})
-	}
-	if value, ok := cu.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldCreated,
-		})
-	}
-	if value, ok := cu.mutation.Edited(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldEdited,
-		})
-	}
-	if value, ok := cu.mutation.URL(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldURL,
-		})
-	}
-	if cu.mutation.FilmCleared() {
+	if _u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -314,15 +322,12 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.RemovedFilmIDs(); len(nodes) > 0 && !cu.mutation.FilmCleared() {
+	if nodes := _u.mutation.RemovedFilmIDs(); len(nodes) > 0 && !_u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -330,10 +335,7 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -341,7 +343,7 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.FilmIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.FilmIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -349,10 +351,7 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -360,7 +359,7 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, cu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{character.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -368,7 +367,8 @@ func (cu *CharacterUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // CharacterUpdateOne is the builder for updating a single Character entity.
@@ -380,174 +380,233 @@ type CharacterUpdateOne struct {
 }
 
 // SetName sets the "name" field.
-func (cuo *CharacterUpdateOne) SetName(s string) *CharacterUpdateOne {
-	cuo.mutation.SetName(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetName(v string) *CharacterUpdateOne {
+	_u.mutation.SetName(v)
+	return _u
 }
 
 // SetNillableName sets the "name" field if the given value is not nil.
-func (cuo *CharacterUpdateOne) SetNillableName(s *string) *CharacterUpdateOne {
-	if s != nil {
-		cuo.SetName(*s)
+func (_u *CharacterUpdateOne) SetNillableName(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetName(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHeight sets the "height" field.
-func (cuo *CharacterUpdateOne) SetHeight(s string) *CharacterUpdateOne {
-	cuo.mutation.SetHeight(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetHeight(v string) *CharacterUpdateOne {
+	_u.mutation.SetHeight(v)
+	return _u
+}
+
+// SetNillableHeight sets the "height" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableHeight(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetHeight(*v)
+	}
+	return _u
 }
 
 // SetMass sets the "mass" field.
-func (cuo *CharacterUpdateOne) SetMass(s string) *CharacterUpdateOne {
-	cuo.mutation.SetMass(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetMass(v string) *CharacterUpdateOne {
+	_u.mutation.SetMass(v)
+	return _u
+}
+
+// SetNillableMass sets the "mass" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableMass(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetMass(*v)
+	}
+	return _u
 }
 
 // SetHairColor sets the "hair_color" field.
-func (cuo *CharacterUpdateOne) SetHairColor(s string) *CharacterUpdateOne {
-	cuo.mutation.SetHairColor(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetHairColor(v string) *CharacterUpdateOne {
+	_u.mutation.SetHairColor(v)
+	return _u
+}
+
+// SetNillableHairColor sets the "hair_color" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableHairColor(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetHairColor(*v)
+	}
+	return _u
 }
 
 // SetSkinColor sets the "skin_color" field.
-func (cuo *CharacterUpdateOne) SetSkinColor(s string) *CharacterUpdateOne {
-	cuo.mutation.SetSkinColor(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetSkinColor(v string) *CharacterUpdateOne {
+	_u.mutation.SetSkinColor(v)
+	return _u
+}
+
+// SetNillableSkinColor sets the "skin_color" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableSkinColor(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetSkinColor(*v)
+	}
+	return _u
 }
 
 // SetEyeColor sets the "eye_color" field.
-func (cuo *CharacterUpdateOne) SetEyeColor(s string) *CharacterUpdateOne {
-	cuo.mutation.SetEyeColor(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetEyeColor(v string) *CharacterUpdateOne {
+	_u.mutation.SetEyeColor(v)
+	return _u
+}
+
+// SetNillableEyeColor sets the "eye_color" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableEyeColor(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetEyeColor(*v)
+	}
+	return _u
 }
 
 // SetBirthYear sets the "birth_year" field.
-func (cuo *CharacterUpdateOne) SetBirthYear(s string) *CharacterUpdateOne {
-	cuo.mutation.SetBirthYear(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetBirthYear(v string) *CharacterUpdateOne {
+	_u.mutation.SetBirthYear(v)
+	return _u
+}
+
+// SetNillableBirthYear sets the "birth_year" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableBirthYear(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetBirthYear(*v)
+	}
+	return _u
 }
 
 // SetGender sets the "gender" field.
-func (cuo *CharacterUpdateOne) SetGender(s string) *CharacterUpdateOne {
-	cuo.mutation.SetGender(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetGender(v string) *CharacterUpdateOne {
+	_u.mutation.SetGender(v)
+	return _u
+}
+
+// SetNillableGender sets the "gender" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableGender(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetGender(*v)
+	}
+	return _u
 }
 
 // SetFilms sets the "films" field.
-func (cuo *CharacterUpdateOne) SetFilms(s []string) *CharacterUpdateOne {
-	cuo.mutation.SetFilms(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetFilms(v []string) *CharacterUpdateOne {
+	_u.mutation.SetFilms(v)
+	return _u
+}
+
+// AppendFilms appends value to the "films" field.
+func (_u *CharacterUpdateOne) AppendFilms(v []string) *CharacterUpdateOne {
+	_u.mutation.AppendFilms(v)
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (cuo *CharacterUpdateOne) SetCreated(t time.Time) *CharacterUpdateOne {
-	cuo.mutation.SetCreated(t)
-	return cuo
+func (_u *CharacterUpdateOne) SetCreated(v time.Time) *CharacterUpdateOne {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableCreated(v *time.Time) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetEdited sets the "edited" field.
-func (cuo *CharacterUpdateOne) SetEdited(t time.Time) *CharacterUpdateOne {
-	cuo.mutation.SetEdited(t)
-	return cuo
+func (_u *CharacterUpdateOne) SetEdited(v time.Time) *CharacterUpdateOne {
+	_u.mutation.SetEdited(v)
+	return _u
+}
+
+// SetNillableEdited sets the "edited" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableEdited(v *time.Time) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetEdited(*v)
+	}
+	return _u
 }
 
 // SetURL sets the "url" field.
-func (cuo *CharacterUpdateOne) SetURL(s string) *CharacterUpdateOne {
-	cuo.mutation.SetURL(s)
-	return cuo
+func (_u *CharacterUpdateOne) SetURL(v string) *CharacterUpdateOne {
+	_u.mutation.SetURL(v)
+	return _u
+}
+
+// SetNillableURL sets the "url" field if the given value is not nil.
+func (_u *CharacterUpdateOne) SetNillableURL(v *string) *CharacterUpdateOne {
+	if v != nil {
+		_u.SetURL(*v)
+	}
+	return _u
 }
 
 // AddFilmIDs adds the "film" edge to the Movie entity by IDs.
-func (cuo *CharacterUpdateOne) AddFilmIDs(ids ...int) *CharacterUpdateOne {
-	cuo.mutation.AddFilmIDs(ids...)
-	return cuo
+func (_u *CharacterUpdateOne) AddFilmIDs(ids ...int) *CharacterUpdateOne {
+	_u.mutation.AddFilmIDs(ids...)
+	return _u
 }
 
 // AddFilm adds the "film" edges to the Movie entity.
-func (cuo *CharacterUpdateOne) AddFilm(m ...*Movie) *CharacterUpdateOne {
-	ids := make([]int, len(m))
-	for i := range m {
-		ids[i] = m[i].ID
+func (_u *CharacterUpdateOne) AddFilm(v ...*Movie) *CharacterUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.AddFilmIDs(ids...)
+	return _u.AddFilmIDs(ids...)
 }
 
 // Mutation returns the CharacterMutation object of the builder.
-func (cuo *CharacterUpdateOne) Mutation() *CharacterMutation {
-	return cuo.mutation
+func (_u *CharacterUpdateOne) Mutation() *CharacterMutation {
+	return _u.mutation
 }
 
 // ClearFilm clears all "film" edges to the Movie entity.
-func (cuo *CharacterUpdateOne) ClearFilm() *CharacterUpdateOne {
-	cuo.mutation.ClearFilm()
-	return cuo
+func (_u *CharacterUpdateOne) ClearFilm() *CharacterUpdateOne {
+	_u.mutation.ClearFilm()
+	return _u
 }
 
 // RemoveFilmIDs removes the "film" edge to Movie entities by IDs.
-func (cuo *CharacterUpdateOne) RemoveFilmIDs(ids ...int) *CharacterUpdateOne {
-	cuo.mutation.RemoveFilmIDs(ids...)
-	return cuo
+func (_u *CharacterUpdateOne) RemoveFilmIDs(ids ...int) *CharacterUpdateOne {
+	_u.mutation.RemoveFilmIDs(ids...)
+	return _u
 }
 
 // RemoveFilm removes "film" edges to Movie entities.
-func (cuo *CharacterUpdateOne) RemoveFilm(m ...*Movie) *CharacterUpdateOne {
-	ids := make([]int, len(m))
-	for i := range m {
-		ids[i] = m[i].ID
+func (_u *CharacterUpdateOne) RemoveFilm(v ...*Movie) *CharacterUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.RemoveFilmIDs(ids...)
+	return _u.RemoveFilmIDs(ids...)
+}
+
+// Where appends a list predicates to the CharacterUpdate builder.
+func (_u *CharacterUpdateOne) Where(ps ...predicate.Character) *CharacterUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (cuo *CharacterUpdateOne) Select(field string, fields ...string) *CharacterUpdateOne {
-	cuo.fields = append([]string{field}, fields...)
-	return cuo
+func (_u *CharacterUpdateOne) Select(field string, fields ...string) *CharacterUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Character entity.
-func (cuo *CharacterUpdateOne) Save(ctx context.Context) (*Character, error) {
-	var (
-		err  error
-		node *Character
-	)
-	if len(cuo.hooks) == 0 {
-		node, err = cuo.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*CharacterMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			cuo.mutation = mutation
-			node, err = cuo.sqlSave(ctx)
-			mutation.done = true
-			return node, err
-		})
-		for i := len(cuo.hooks) - 1; i >= 0; i-- {
-			if cuo.hooks[i] == nil {
-				return nil, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = cuo.hooks[i](mut)
-		}
-		v, err := mut.Mutate(ctx, cuo.mutation)
-		if err != nil {
-			return nil, err
-		}
-		nv, ok := v.(*Character)
-		if !ok {
-			return nil, fmt.Errorf("unexpected node type %T returned from CharacterMutation", v)
-		}
-		node = nv
-	}
-	return node, err
+func (_u *CharacterUpdateOne) Save(ctx context.Context) (*Character, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cuo *CharacterUpdateOne) SaveX(ctx context.Context) *Character {
-	node, err := cuo.Save(ctx)
+func (_u *CharacterUpdateOne) SaveX(ctx context.Context) *Character {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -555,35 +614,26 @@ func (cuo *CharacterUpdateOne) SaveX(ctx context.Context) *Character {
 }
 
 // Exec executes the query on the entity.
-func (cuo *CharacterUpdateOne) Exec(ctx context.Context) error {
-	_, err := cuo.Save(ctx)
+func (_u *CharacterUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cuo *CharacterUpdateOne) ExecX(ctx context.Context) {
-	if err := cuo.Exec(ctx); err != nil {
+func (_u *CharacterUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   character.Table,
-			Columns: character.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: character.FieldID,
-			},
-		},
-	}
-	id, ok := cuo.mutation.ID()
+func (_u *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, err error) {
+	_spec := sqlgraph.NewUpdateSpec(character.Table, character.Columns, sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt))
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Character.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := cuo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, character.FieldID)
 		for _, f := range fields {
@@ -595,98 +645,55 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 			}
 		}
 	}
-	if ps := cuo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cuo.mutation.Name(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldName,
+	if value, ok := _u.mutation.Name(); ok {
+		_spec.SetField(character.FieldName, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Height(); ok {
+		_spec.SetField(character.FieldHeight, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Mass(); ok {
+		_spec.SetField(character.FieldMass, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.HairColor(); ok {
+		_spec.SetField(character.FieldHairColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.SkinColor(); ok {
+		_spec.SetField(character.FieldSkinColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.EyeColor(); ok {
+		_spec.SetField(character.FieldEyeColor, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.BirthYear(); ok {
+		_spec.SetField(character.FieldBirthYear, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Gender(); ok {
+		_spec.SetField(character.FieldGender, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Films(); ok {
+		_spec.SetField(character.FieldFilms, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedFilms(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, character.FieldFilms, value)
 		})
 	}
-	if value, ok := cuo.mutation.Height(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHeight,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(character.FieldCreated, field.TypeTime, value)
 	}
-	if value, ok := cuo.mutation.Mass(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldMass,
-		})
+	if value, ok := _u.mutation.Edited(); ok {
+		_spec.SetField(character.FieldEdited, field.TypeTime, value)
 	}
-	if value, ok := cuo.mutation.HairColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHairColor,
-		})
+	if value, ok := _u.mutation.URL(); ok {
+		_spec.SetField(character.FieldURL, field.TypeString, value)
 	}
-	if value, ok := cuo.mutation.SkinColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldSkinColor,
-		})
-	}
-	if value, ok := cuo.mutation.EyeColor(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldEyeColor,
-		})
-	}
-	if value, ok := cuo.mutation.BirthYear(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldBirthYear,
-		})
-	}
-	if value, ok := cuo.mutation.Gender(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldGender,
-		})
-	}
-	if value, ok := cuo.mutation.Films(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeJSON,
-			Value:  value,
-			Column: character.FieldFilms,
-		})
-	}
-	if value, ok := cuo.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldCreated,
-		})
-	}
-	if value, ok := cuo.mutation.Edited(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldEdited,
-		})
-	}
-	if value, ok := cuo.mutation.URL(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldURL,
-		})
-	}
-	if cuo.mutation.FilmCleared() {
+	if _u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -694,15 +701,12 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.RemovedFilmIDs(); len(nodes) > 0 && !cuo.mutation.FilmCleared() {
+	if nodes := _u.mutation.RemovedFilmIDs(); len(nodes) > 0 && !_u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -710,10 +714,7 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -721,7 +722,7 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.FilmIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.FilmIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -729,10 +730,7 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -740,10 +738,10 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Character{config: cuo.config}
+	_node = &Character{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, cuo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{character.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -751,5 +749,6 @@ func (cuo *CharacterUpdateOne) sqlSave(ctx context.Context) (_node *Character, e
 		}
 		return nil, err
 	}
+	_u.mutation.done = true
 	return _node, nil
 }

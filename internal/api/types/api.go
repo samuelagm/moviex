@@ -18,12 +18,12 @@ import (
 	commontypes "github.com/samuelagm/moviex/internal/common/types"
 )
 
-var sortFn map[string]func(...string) ent.OrderFunc
+var sortFn map[string]func(...string) func(*sql.Selector)
 var sortField map[string]string
 var filterField map[string]string
 
 func init() {
-	sortFn = map[string]func(...string) ent.OrderFunc{
+	sortFn = map[string]func(...string) func(*sql.Selector){
 		"asc":  ent.Asc,
 		"desc": ent.Desc,
 	}

@@ -8,7 +8,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/samuelagm/moviex/ent"
+	"github.com/samuelagm/moviex/internal/database"
 	"github.com/samuelagm/moviex/internal/loader"
 	"github.com/samuelagm/moviex/internal/server"
 )
@@ -20,11 +20,12 @@ func Run() {
 
 	signal.Notify(ch, os.Interrupt, syscall.SIGTERM)
 
-	client, err := ent.Open("sqlite3", "file:ent?mode=memory&cache=shared&_fk=1")
+	client, backend, err := database.Open(ctx)
 	if err != nil {
-		log.Fatalf("failed opening connection to sqlite: %v", err)
+		log.Fatalf("failed opening the %s database: %v", backend, err)
 	}
 	defer client.Close()
+	log.Printf("database backend: %s", backend)
 
 	if err := client.Schema.Create(context.Background()); err != nil {
 		log.Fatalf("failed creating schema resources :)nn: %v", err)

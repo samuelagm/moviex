@@ -12,1169 +12,767 @@ import (
 
 // ID filters vertices based on their ID field.
 func ID(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldEQ(FieldID, id))
 }
 
 // IDEQ applies the EQ predicate on the ID field.
 func IDEQ(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldEQ(FieldID, id))
 }
 
 // IDNEQ applies the NEQ predicate on the ID field.
 func IDNEQ(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldID, id))
 }
 
 // IDIn applies the In predicate on the ID field.
 func IDIn(ids ...int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		v := make([]interface{}, len(ids))
-		for i := range v {
-			v[i] = ids[i]
-		}
-		s.Where(sql.In(s.C(FieldID), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldID, ids...))
 }
 
 // IDNotIn applies the NotIn predicate on the ID field.
 func IDNotIn(ids ...int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		v := make([]interface{}, len(ids))
-		for i := range v {
-			v[i] = ids[i]
-		}
-		s.Where(sql.NotIn(s.C(FieldID), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldID, ids...))
 }
 
 // IDGT applies the GT predicate on the ID field.
 func IDGT(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldGT(FieldID, id))
 }
 
 // IDGTE applies the GTE predicate on the ID field.
 func IDGTE(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldGTE(FieldID, id))
 }
 
 // IDLT applies the LT predicate on the ID field.
 func IDLT(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldLT(FieldID, id))
 }
 
 // IDLTE applies the LTE predicate on the ID field.
 func IDLTE(id int) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldID), id))
-	})
+	return predicate.Character(sql.FieldLTE(FieldID, id))
 }
 
 // Name applies equality check predicate on the "name" field. It's identical to NameEQ.
 func Name(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldName, v))
 }
 
 // Height applies equality check predicate on the "height" field. It's identical to HeightEQ.
 func Height(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldHeight, v))
 }
 
 // Mass applies equality check predicate on the "mass" field. It's identical to MassEQ.
 func Mass(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldMass, v))
 }
 
 // HairColor applies equality check predicate on the "hair_color" field. It's identical to HairColorEQ.
 func HairColor(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldHairColor, v))
 }
 
 // SkinColor applies equality check predicate on the "skin_color" field. It's identical to SkinColorEQ.
 func SkinColor(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldSkinColor, v))
 }
 
 // EyeColor applies equality check predicate on the "eye_color" field. It's identical to EyeColorEQ.
 func EyeColor(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldEyeColor, v))
 }
 
 // BirthYear applies equality check predicate on the "birth_year" field. It's identical to BirthYearEQ.
 func BirthYear(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldBirthYear, v))
 }
 
 // Gender applies equality check predicate on the "gender" field. It's identical to GenderEQ.
 func Gender(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldGender, v))
 }
 
 // Created applies equality check predicate on the "created" field. It's identical to CreatedEQ.
 func Created(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldCreated, v))
 }
 
 // Edited applies equality check predicate on the "edited" field. It's identical to EditedEQ.
 func Edited(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldEdited, v))
 }
 
 // URL applies equality check predicate on the "url" field. It's identical to URLEQ.
 func URL(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldURL, v))
 }
 
 // NameEQ applies the EQ predicate on the "name" field.
 func NameEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldName, v))
 }
 
 // NameNEQ applies the NEQ predicate on the "name" field.
 func NameNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldName, v))
 }
 
 // NameIn applies the In predicate on the "name" field.
 func NameIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldName), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldName, vs...))
 }
 
 // NameNotIn applies the NotIn predicate on the "name" field.
 func NameNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldName), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldName, vs...))
 }
 
 // NameGT applies the GT predicate on the "name" field.
 func NameGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldName, v))
 }
 
 // NameGTE applies the GTE predicate on the "name" field.
 func NameGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldName, v))
 }
 
 // NameLT applies the LT predicate on the "name" field.
 func NameLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldName, v))
 }
 
 // NameLTE applies the LTE predicate on the "name" field.
 func NameLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldName, v))
 }
 
 // NameContains applies the Contains predicate on the "name" field.
 func NameContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldName, v))
 }
 
 // NameHasPrefix applies the HasPrefix predicate on the "name" field.
 func NameHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldName, v))
 }
 
 // NameHasSuffix applies the HasSuffix predicate on the "name" field.
 func NameHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldName, v))
 }
 
 // NameEqualFold applies the EqualFold predicate on the "name" field.
 func NameEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldName, v))
 }
 
 // NameContainsFold applies the ContainsFold predicate on the "name" field.
 func NameContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldName), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldName, v))
 }
 
 // HeightEQ applies the EQ predicate on the "height" field.
 func HeightEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldHeight, v))
 }
 
 // HeightNEQ applies the NEQ predicate on the "height" field.
 func HeightNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldHeight, v))
 }
 
 // HeightIn applies the In predicate on the "height" field.
 func HeightIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldHeight), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldHeight, vs...))
 }
 
 // HeightNotIn applies the NotIn predicate on the "height" field.
 func HeightNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldHeight), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldHeight, vs...))
 }
 
 // HeightGT applies the GT predicate on the "height" field.
 func HeightGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldHeight, v))
 }
 
 // HeightGTE applies the GTE predicate on the "height" field.
 func HeightGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldHeight, v))
 }
 
 // HeightLT applies the LT predicate on the "height" field.
 func HeightLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldHeight, v))
 }
 
 // HeightLTE applies the LTE predicate on the "height" field.
 func HeightLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldHeight, v))
 }
 
 // HeightContains applies the Contains predicate on the "height" field.
 func HeightContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldHeight, v))
 }
 
 // HeightHasPrefix applies the HasPrefix predicate on the "height" field.
 func HeightHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldHeight, v))
 }
 
 // HeightHasSuffix applies the HasSuffix predicate on the "height" field.
 func HeightHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldHeight, v))
 }
 
 // HeightEqualFold applies the EqualFold predicate on the "height" field.
 func HeightEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldHeight, v))
 }
 
 // HeightContainsFold applies the ContainsFold predicate on the "height" field.
 func HeightContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldHeight), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldHeight, v))
 }
 
 // MassEQ applies the EQ predicate on the "mass" field.
 func MassEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldMass, v))
 }
 
 // MassNEQ applies the NEQ predicate on the "mass" field.
 func MassNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldMass, v))
 }
 
 // MassIn applies the In predicate on the "mass" field.
 func MassIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldMass), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldMass, vs...))
 }
 
 // MassNotIn applies the NotIn predicate on the "mass" field.
 func MassNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldMass), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldMass, vs...))
 }
 
 // MassGT applies the GT predicate on the "mass" field.
 func MassGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldMass, v))
 }
 
 // MassGTE applies the GTE predicate on the "mass" field.
 func MassGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldMass, v))
 }
 
 // MassLT applies the LT predicate on the "mass" field.
 func MassLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldMass, v))
 }
 
 // MassLTE applies the LTE predicate on the "mass" field.
 func MassLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldMass, v))
 }
 
 // MassContains applies the Contains predicate on the "mass" field.
 func MassContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldMass, v))
 }
 
 // MassHasPrefix applies the HasPrefix predicate on the "mass" field.
 func MassHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldMass, v))
 }
 
 // MassHasSuffix applies the HasSuffix predicate on the "mass" field.
 func MassHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldMass, v))
 }
 
 // MassEqualFold applies the EqualFold predicate on the "mass" field.
 func MassEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldMass, v))
 }
 
 // MassContainsFold applies the ContainsFold predicate on the "mass" field.
 func MassContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldMass), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldMass, v))
 }
 
 // HairColorEQ applies the EQ predicate on the "hair_color" field.
 func HairColorEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldHairColor, v))
 }
 
 // HairColorNEQ applies the NEQ predicate on the "hair_color" field.
 func HairColorNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldHairColor, v))
 }
 
 // HairColorIn applies the In predicate on the "hair_color" field.
 func HairColorIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldHairColor), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldHairColor, vs...))
 }
 
 // HairColorNotIn applies the NotIn predicate on the "hair_color" field.
 func HairColorNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldHairColor), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldHairColor, vs...))
 }
 
 // HairColorGT applies the GT predicate on the "hair_color" field.
 func HairColorGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldHairColor, v))
 }
 
 // HairColorGTE applies the GTE predicate on the "hair_color" field.
 func HairColorGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldHairColor, v))
 }
 
 // HairColorLT applies the LT predicate on the "hair_color" field.
 func HairColorLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldHairColor, v))
 }
 
 // HairColorLTE applies the LTE predicate on the "hair_color" field.
 func HairColorLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldHairColor, v))
 }
 
 // HairColorContains applies the Contains predicate on the "hair_color" field.
 func HairColorContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldHairColor, v))
 }
 
 // HairColorHasPrefix applies the HasPrefix predicate on the "hair_color" field.
 func HairColorHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldHairColor, v))
 }
 
 // HairColorHasSuffix applies the HasSuffix predicate on the "hair_color" field.
 func HairColorHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldHairColor, v))
 }
 
 // HairColorEqualFold applies the EqualFold predicate on the "hair_color" field.
 func HairColorEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldHairColor, v))
 }
 
 // HairColorContainsFold applies the ContainsFold predicate on the "hair_color" field.
 func HairColorContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldHairColor), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldHairColor, v))
 }
 
 // SkinColorEQ applies the EQ predicate on the "skin_color" field.
 func SkinColorEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldSkinColor, v))
 }
 
 // SkinColorNEQ applies the NEQ predicate on the "skin_color" field.
 func SkinColorNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldSkinColor, v))
 }
 
 // SkinColorIn applies the In predicate on the "skin_color" field.
 func SkinColorIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldSkinColor), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldSkinColor, vs...))
 }
 
 // SkinColorNotIn applies the NotIn predicate on the "skin_color" field.
 func SkinColorNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldSkinColor), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldSkinColor, vs...))
 }
 
 // SkinColorGT applies the GT predicate on the "skin_color" field.
 func SkinColorGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldSkinColor, v))
 }
 
 // SkinColorGTE applies the GTE predicate on the "skin_color" field.
 func SkinColorGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldSkinColor, v))
 }
 
 // SkinColorLT applies the LT predicate on the "skin_color" field.
 func SkinColorLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldSkinColor, v))
 }
 
 // SkinColorLTE applies the LTE predicate on the "skin_color" field.
 func SkinColorLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldSkinColor, v))
 }
 
 // SkinColorContains applies the Contains predicate on the "skin_color" field.
 func SkinColorContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldSkinColor, v))
 }
 
 // SkinColorHasPrefix applies the HasPrefix predicate on the "skin_color" field.
 func SkinColorHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldSkinColor, v))
 }
 
 // SkinColorHasSuffix applies the HasSuffix predicate on the "skin_color" field.
 func SkinColorHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldSkinColor, v))
 }
 
 // SkinColorEqualFold applies the EqualFold predicate on the "skin_color" field.
 func SkinColorEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldSkinColor, v))
 }
 
 // SkinColorContainsFold applies the ContainsFold predicate on the "skin_color" field.
 func SkinColorContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldSkinColor), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldSkinColor, v))
 }
 
 // EyeColorEQ applies the EQ predicate on the "eye_color" field.
 func EyeColorEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldEyeColor, v))
 }
 
 // EyeColorNEQ applies the NEQ predicate on the "eye_color" field.
 func EyeColorNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldEyeColor, v))
 }
 
 // EyeColorIn applies the In predicate on the "eye_color" field.
 func EyeColorIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldEyeColor), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldEyeColor, vs...))
 }
 
 // EyeColorNotIn applies the NotIn predicate on the "eye_color" field.
 func EyeColorNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldEyeColor), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldEyeColor, vs...))
 }
 
 // EyeColorGT applies the GT predicate on the "eye_color" field.
 func EyeColorGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldEyeColor, v))
 }
 
 // EyeColorGTE applies the GTE predicate on the "eye_color" field.
 func EyeColorGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldEyeColor, v))
 }
 
 // EyeColorLT applies the LT predicate on the "eye_color" field.
 func EyeColorLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldEyeColor, v))
 }
 
 // EyeColorLTE applies the LTE predicate on the "eye_color" field.
 func EyeColorLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldEyeColor, v))
 }
 
 // EyeColorContains applies the Contains predicate on the "eye_color" field.
 func EyeColorContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldEyeColor, v))
 }
 
 // EyeColorHasPrefix applies the HasPrefix predicate on the "eye_color" field.
 func EyeColorHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldEyeColor, v))
 }
 
 // EyeColorHasSuffix applies the HasSuffix predicate on the "eye_color" field.
 func EyeColorHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldEyeColor, v))
 }
 
 // EyeColorEqualFold applies the EqualFold predicate on the "eye_color" field.
 func EyeColorEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldEyeColor, v))
 }
 
 // EyeColorContainsFold applies the ContainsFold predicate on the "eye_color" field.
 func EyeColorContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldEyeColor), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldEyeColor, v))
 }
 
 // BirthYearEQ applies the EQ predicate on the "birth_year" field.
 func BirthYearEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldBirthYear, v))
 }
 
 // BirthYearNEQ applies the NEQ predicate on the "birth_year" field.
 func BirthYearNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldBirthYear, v))
 }
 
 // BirthYearIn applies the In predicate on the "birth_year" field.
 func BirthYearIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldBirthYear), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldBirthYear, vs...))
 }
 
 // BirthYearNotIn applies the NotIn predicate on the "birth_year" field.
 func BirthYearNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldBirthYear), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldBirthYear, vs...))
 }
 
 // BirthYearGT applies the GT predicate on the "birth_year" field.
 func BirthYearGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldBirthYear, v))
 }
 
 // BirthYearGTE applies the GTE predicate on the "birth_year" field.
 func BirthYearGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldBirthYear, v))
 }
 
 // BirthYearLT applies the LT predicate on the "birth_year" field.
 func BirthYearLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldBirthYear, v))
 }
 
 // BirthYearLTE applies the LTE predicate on the "birth_year" field.
 func BirthYearLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldBirthYear, v))
 }
 
 // BirthYearContains applies the Contains predicate on the "birth_year" field.
 func BirthYearContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldBirthYear, v))
 }
 
 // BirthYearHasPrefix applies the HasPrefix predicate on the "birth_year" field.
 func BirthYearHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldBirthYear, v))
 }
 
 // BirthYearHasSuffix applies the HasSuffix predicate on the "birth_year" field.
 func BirthYearHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldBirthYear, v))
 }
 
 // BirthYearEqualFold applies the EqualFold predicate on the "birth_year" field.
 func BirthYearEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldBirthYear, v))
 }
 
 // BirthYearContainsFold applies the ContainsFold predicate on the "birth_year" field.
 func BirthYearContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldBirthYear), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldBirthYear, v))
 }
 
 // GenderEQ applies the EQ predicate on the "gender" field.
 func GenderEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldGender, v))
 }
 
 // GenderNEQ applies the NEQ predicate on the "gender" field.
 func GenderNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldGender, v))
 }
 
 // GenderIn applies the In predicate on the "gender" field.
 func GenderIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldGender), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldGender, vs...))
 }
 
 // GenderNotIn applies the NotIn predicate on the "gender" field.
 func GenderNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldGender), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldGender, vs...))
 }
 
 // GenderGT applies the GT predicate on the "gender" field.
 func GenderGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldGender, v))
 }
 
 // GenderGTE applies the GTE predicate on the "gender" field.
 func GenderGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldGender, v))
 }
 
 // GenderLT applies the LT predicate on the "gender" field.
 func GenderLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldGender, v))
 }
 
 // GenderLTE applies the LTE predicate on the "gender" field.
 func GenderLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldGender, v))
 }
 
 // GenderContains applies the Contains predicate on the "gender" field.
 func GenderContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldGender, v))
 }
 
 // GenderHasPrefix applies the HasPrefix predicate on the "gender" field.
 func GenderHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldGender, v))
 }
 
 // GenderHasSuffix applies the HasSuffix predicate on the "gender" field.
 func GenderHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldGender, v))
 }
 
 // GenderEqualFold applies the EqualFold predicate on the "gender" field.
 func GenderEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldGender, v))
 }
 
 // GenderContainsFold applies the ContainsFold predicate on the "gender" field.
 func GenderContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldGender), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldGender, v))
 }
 
 // CreatedEQ applies the EQ predicate on the "created" field.
 func CreatedEQ(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldCreated, v))
 }
 
 // CreatedNEQ applies the NEQ predicate on the "created" field.
 func CreatedNEQ(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldCreated, v))
 }
 
 // CreatedIn applies the In predicate on the "created" field.
 func CreatedIn(vs ...time.Time) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldCreated), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldCreated, vs...))
 }
 
 // CreatedNotIn applies the NotIn predicate on the "created" field.
 func CreatedNotIn(vs ...time.Time) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldCreated), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldCreated, vs...))
 }
 
 // CreatedGT applies the GT predicate on the "created" field.
 func CreatedGT(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldCreated, v))
 }
 
 // CreatedGTE applies the GTE predicate on the "created" field.
 func CreatedGTE(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldCreated, v))
 }
 
 // CreatedLT applies the LT predicate on the "created" field.
 func CreatedLT(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldCreated, v))
 }
 
 // CreatedLTE applies the LTE predicate on the "created" field.
 func CreatedLTE(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldCreated), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldCreated, v))
 }
 
 // EditedEQ applies the EQ predicate on the "edited" field.
 func EditedEQ(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldEdited, v))
 }
 
 // EditedNEQ applies the NEQ predicate on the "edited" field.
 func EditedNEQ(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldEdited, v))
 }
 
 // EditedIn applies the In predicate on the "edited" field.
 func EditedIn(vs ...time.Time) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldEdited), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldEdited, vs...))
 }
 
 // EditedNotIn applies the NotIn predicate on the "edited" field.
 func EditedNotIn(vs ...time.Time) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldEdited), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldEdited, vs...))
 }
 
 // EditedGT applies the GT predicate on the "edited" field.
 func EditedGT(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldEdited, v))
 }
 
 // EditedGTE applies the GTE predicate on the "edited" field.
 func EditedGTE(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldEdited, v))
 }
 
 // EditedLT applies the LT predicate on the "edited" field.
 func EditedLT(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldEdited, v))
 }
 
 // EditedLTE applies the LTE predicate on the "edited" field.
 func EditedLTE(v time.Time) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldEdited), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldEdited, v))
 }
 
 // URLEQ applies the EQ predicate on the "url" field.
 func URLEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EQ(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldEQ(FieldURL, v))
 }
 
 // URLNEQ applies the NEQ predicate on the "url" field.
 func URLNEQ(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NEQ(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldNEQ(FieldURL, v))
 }
 
 // URLIn applies the In predicate on the "url" field.
 func URLIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.In(s.C(FieldURL), v...))
-	})
+	return predicate.Character(sql.FieldIn(FieldURL, vs...))
 }
 
 // URLNotIn applies the NotIn predicate on the "url" field.
 func URLNotIn(vs ...string) predicate.Character {
-	v := make([]interface{}, len(vs))
-	for i := range v {
-		v[i] = vs[i]
-	}
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.NotIn(s.C(FieldURL), v...))
-	})
+	return predicate.Character(sql.FieldNotIn(FieldURL, vs...))
 }
 
 // URLGT applies the GT predicate on the "url" field.
 func URLGT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GT(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldGT(FieldURL, v))
 }
 
 // URLGTE applies the GTE predicate on the "url" field.
 func URLGTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.GTE(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldGTE(FieldURL, v))
 }
 
 // URLLT applies the LT predicate on the "url" field.
 func URLLT(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LT(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldLT(FieldURL, v))
 }
 
 // URLLTE applies the LTE predicate on the "url" field.
 func URLLTE(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.LTE(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldLTE(FieldURL, v))
 }
 
 // URLContains applies the Contains predicate on the "url" field.
 func URLContains(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.Contains(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldContains(FieldURL, v))
 }
 
 // URLHasPrefix applies the HasPrefix predicate on the "url" field.
 func URLHasPrefix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasPrefix(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldHasPrefix(FieldURL, v))
 }
 
 // URLHasSuffix applies the HasSuffix predicate on the "url" field.
 func URLHasSuffix(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.HasSuffix(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldHasSuffix(FieldURL, v))
 }
 
 // URLEqualFold applies the EqualFold predicate on the "url" field.
 func URLEqualFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.EqualFold(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldEqualFold(FieldURL, v))
 }
 
 // URLContainsFold applies the ContainsFold predicate on the "url" field.
 func URLContainsFold(v string) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s.Where(sql.ContainsFold(s.C(FieldURL), v))
-	})
+	return predicate.Character(sql.FieldContainsFold(FieldURL, v))
 }
 
 // HasFilm applies the HasEdge predicate on the "film" edge.
@@ -1182,7 +780,6 @@ func HasFilm() predicate.Character {
 	return predicate.Character(func(s *sql.Selector) {
 		step := sqlgraph.NewStep(
 			sqlgraph.From(Table, FieldID),
-			sqlgraph.To(FilmTable, FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, FilmTable, FilmPrimaryKey...),
 		)
 		sqlgraph.HasNeighbors(s, step)
@@ -1192,11 +789,7 @@ func HasFilm() predicate.Character {
 // HasFilmWith applies the HasEdge predicate on the "film" edge with a given conditions (other predicates).
 func HasFilmWith(preds ...predicate.Movie) predicate.Character {
 	return predicate.Character(func(s *sql.Selector) {
-		step := sqlgraph.NewStep(
-			sqlgraph.From(Table, FieldID),
-			sqlgraph.To(FilmInverseTable, FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, true, FilmTable, FilmPrimaryKey...),
-		)
+		step := newFilmStep()
 		sqlgraph.HasNeighborsWith(s, step, func(s *sql.Selector) {
 			for _, p := range preds {
 				p(s)
@@ -1207,32 +800,15 @@ func HasFilmWith(preds ...predicate.Movie) predicate.Character {
 
 // And groups predicates with the AND operator between them.
 func And(predicates ...predicate.Character) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s1 := s.Clone().SetP(nil)
-		for _, p := range predicates {
-			p(s1)
-		}
-		s.Where(s1.P())
-	})
+	return predicate.Character(sql.AndPredicates(predicates...))
 }
 
 // Or groups predicates with the OR operator between them.
 func Or(predicates ...predicate.Character) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		s1 := s.Clone().SetP(nil)
-		for i, p := range predicates {
-			if i > 0 {
-				s1.Or()
-			}
-			p(s1)
-		}
-		s.Where(s1.P())
-	})
+	return predicate.Character(sql.OrPredicates(predicates...))
 }
 
 // Not applies the not operator on the given predicate.
 func Not(p predicate.Character) predicate.Character {
-	return predicate.Character(func(s *sql.Selector) {
-		p(s.Not())
-	})
+	return predicate.Character(sql.NotPredicates(p))
 }

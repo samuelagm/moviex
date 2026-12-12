@@ -9,12 +9,12 @@ import (
 	"sync"
 	"time"
 
+	"entgo.io/ent"
+	"entgo.io/ent/dialect/sql"
 	"github.com/samuelagm/moviex/ent/character"
 	"github.com/samuelagm/moviex/ent/comment"
 	"github.com/samuelagm/moviex/ent/movie"
 	"github.com/samuelagm/moviex/ent/predicate"
-
-	"entgo.io/ent"
 )
 
 const (
@@ -46,6 +46,7 @@ type CharacterMutation struct {
 	birth_year    *string
 	gender        *string
 	films         *[]string
+	appendfilms   []string
 	created       *time.Time
 	edited        *time.Time
 	url           *string
@@ -447,6 +448,7 @@ func (m *CharacterMutation) ResetGender() {
 // SetFilms sets the "films" field.
 func (m *CharacterMutation) SetFilms(s []string) {
 	m.films = &s
+	m.appendfilms = nil
 }
 
 // Films returns the value of the "films" field in the mutation.
@@ -475,9 +477,23 @@ func (m *CharacterMutation) OldFilms(ctx context.Context) (v []string, err error
 	return oldValue.Films, nil
 }
 
+// AppendFilms adds s to the "films" field.
+func (m *CharacterMutation) AppendFilms(s []string) {
+	m.appendfilms = append(m.appendfilms, s...)
+}
+
+// AppendedFilms returns the list of values that were appended to the "films" field in this mutation.
+func (m *CharacterMutation) AppendedFilms() ([]string, bool) {
+	if len(m.appendfilms) == 0 {
+		return nil, false
+	}
+	return m.appendfilms, true
+}
+
 // ResetFilms resets all changes to the "films" field.
 func (m *CharacterMutation) ResetFilms() {
 	m.films = nil
+	m.appendfilms = nil
 }
 
 // SetCreated sets the "created" field.
@@ -647,9 +663,24 @@ func (m *CharacterMutation) Where(ps ...predicate.Character) {
 	m.predicates = append(m.predicates, ps...)
 }
 
+// WhereP appends storage-level predicates to the CharacterMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *CharacterMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.Character, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
 // Op returns the operation name.
 func (m *CharacterMutation) Op() Op {
 	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *CharacterMutation) SetOp(op Op) {
+	m.op = op
 }
 
 // Type returns the node type of this mutation (Character).
@@ -1333,9 +1364,24 @@ func (m *CommentMutation) Where(ps ...predicate.Comment) {
 	m.predicates = append(m.predicates, ps...)
 }
 
+// WhereP appends storage-level predicates to the CommentMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *CommentMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.Comment, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
 // Op returns the operation name.
 func (m *CommentMutation) Op() Op {
 	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *CommentMutation) SetOp(op Op) {
+	m.op = op
 }
 
 // Type returns the node type of this mutation (Comment).
@@ -1525,8 +1571,6 @@ func (m *CommentMutation) RemovedEdges() []string {
 // RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
 // the given name in this mutation.
 func (m *CommentMutation) RemovedIDs(name string) []ent.Value {
-	switch name {
-	}
 	return nil
 }
 
@@ -1574,30 +1618,31 @@ func (m *CommentMutation) ResetEdge(name string) error {
 // MovieMutation represents an operation that mutates the Movie nodes in the graph.
 type MovieMutation struct {
 	config
-	op              Op
-	typ             string
-	id              *int
-	title           *string
-	episode_id      *int
-	addepisode_id   *int
-	opening_crawl   *string
-	director        *string
-	producer        *string
-	release_date    *time.Time
-	characters      *[]string
-	created         *time.Time
-	edited          *time.Time
-	url             *string
-	clearedFields   map[string]struct{}
-	people          map[int]struct{}
-	removedpeople   map[int]struct{}
-	clearedpeople   bool
-	comments        map[int]struct{}
-	removedcomments map[int]struct{}
-	clearedcomments bool
-	done            bool
-	oldValue        func(context.Context) (*Movie, error)
-	predicates      []predicate.Movie
+	op               Op
+	typ              string
+	id               *int
+	title            *string
+	episode_id       *int
+	addepisode_id    *int
+	opening_crawl    *string
+	director         *string
+	producer         *string
+	release_date     *time.Time
+	characters       *[]string
+	appendcharacters []string
+	created          *time.Time
+	edited           *time.Time
+	url              *string
+	clearedFields    map[string]struct{}
+	people           map[int]struct{}
+	removedpeople    map[int]struct{}
+	clearedpeople    bool
+	comments         map[int]struct{}
+	removedcomments  map[int]struct{}
+	clearedcomments  bool
+	done             bool
+	oldValue         func(context.Context) (*Movie, error)
+	predicates       []predicate.Movie
 }
 
 var _ ent.Mutation = (*MovieMutation)(nil)
@@ -1937,6 +1982,7 @@ func (m *MovieMutation) ResetReleaseDate() {
 // SetCharacters sets the "characters" field.
 func (m *MovieMutation) SetCharacters(s []string) {
 	m.characters = &s
+	m.appendcharacters = nil
 }
 
 // Characters returns the value of the "characters" field in the mutation.
@@ -1965,9 +2011,23 @@ func (m *MovieMutation) OldCharacters(ctx context.Context) (v []string, err erro
 	return oldValue.Characters, nil
 }
 
+// AppendCharacters adds s to the "characters" field.
+func (m *MovieMutation) AppendCharacters(s []string) {
+	m.appendcharacters = append(m.appendcharacters, s...)
+}
+
+// AppendedCharacters returns the list of values that were appended to the "characters" field in this mutation.
+func (m *MovieMutation) AppendedCharacters() ([]string, bool) {
+	if len(m.appendcharacters) == 0 {
+		return nil, false
+	}
+	return m.appendcharacters, true
+}
+
 // ResetCharacters resets all changes to the "characters" field.
 func (m *MovieMutation) ResetCharacters() {
 	m.characters = nil
+	m.appendcharacters = nil
 }
 
 // SetCreated sets the "created" field.
@@ -2191,9 +2251,24 @@ func (m *MovieMutation) Where(ps ...predicate.Movie) {
 	m.predicates = append(m.predicates, ps...)
 }
 
+// WhereP appends storage-level predicates to the MovieMutation builder. Using this method,
+// users can use type-assertion to append predicates that do not depend on any generated package.
+func (m *MovieMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.Movie, len(ps))
+	for i := range ps {
+		p[i] = ps[i]
+	}
+	m.Where(p...)
+}
+
 // Op returns the operation name.
 func (m *MovieMutation) Op() Op {
 	return m.op
+}
+
+// SetOp allows setting the mutation operation.
+func (m *MovieMutation) SetOp(op Op) {
+	m.op = op
 }
 
 // Type returns the node type of this mutation (Movie).

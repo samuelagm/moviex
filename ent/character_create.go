@@ -22,156 +22,114 @@ type CharacterCreate struct {
 }
 
 // SetName sets the "name" field.
-func (cc *CharacterCreate) SetName(s string) *CharacterCreate {
-	cc.mutation.SetName(s)
-	return cc
+func (_c *CharacterCreate) SetName(v string) *CharacterCreate {
+	_c.mutation.SetName(v)
+	return _c
 }
 
 // SetNillableName sets the "name" field if the given value is not nil.
-func (cc *CharacterCreate) SetNillableName(s *string) *CharacterCreate {
-	if s != nil {
-		cc.SetName(*s)
+func (_c *CharacterCreate) SetNillableName(v *string) *CharacterCreate {
+	if v != nil {
+		_c.SetName(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetHeight sets the "height" field.
-func (cc *CharacterCreate) SetHeight(s string) *CharacterCreate {
-	cc.mutation.SetHeight(s)
-	return cc
+func (_c *CharacterCreate) SetHeight(v string) *CharacterCreate {
+	_c.mutation.SetHeight(v)
+	return _c
 }
 
 // SetMass sets the "mass" field.
-func (cc *CharacterCreate) SetMass(s string) *CharacterCreate {
-	cc.mutation.SetMass(s)
-	return cc
+func (_c *CharacterCreate) SetMass(v string) *CharacterCreate {
+	_c.mutation.SetMass(v)
+	return _c
 }
 
 // SetHairColor sets the "hair_color" field.
-func (cc *CharacterCreate) SetHairColor(s string) *CharacterCreate {
-	cc.mutation.SetHairColor(s)
-	return cc
+func (_c *CharacterCreate) SetHairColor(v string) *CharacterCreate {
+	_c.mutation.SetHairColor(v)
+	return _c
 }
 
 // SetSkinColor sets the "skin_color" field.
-func (cc *CharacterCreate) SetSkinColor(s string) *CharacterCreate {
-	cc.mutation.SetSkinColor(s)
-	return cc
+func (_c *CharacterCreate) SetSkinColor(v string) *CharacterCreate {
+	_c.mutation.SetSkinColor(v)
+	return _c
 }
 
 // SetEyeColor sets the "eye_color" field.
-func (cc *CharacterCreate) SetEyeColor(s string) *CharacterCreate {
-	cc.mutation.SetEyeColor(s)
-	return cc
+func (_c *CharacterCreate) SetEyeColor(v string) *CharacterCreate {
+	_c.mutation.SetEyeColor(v)
+	return _c
 }
 
 // SetBirthYear sets the "birth_year" field.
-func (cc *CharacterCreate) SetBirthYear(s string) *CharacterCreate {
-	cc.mutation.SetBirthYear(s)
-	return cc
+func (_c *CharacterCreate) SetBirthYear(v string) *CharacterCreate {
+	_c.mutation.SetBirthYear(v)
+	return _c
 }
 
 // SetGender sets the "gender" field.
-func (cc *CharacterCreate) SetGender(s string) *CharacterCreate {
-	cc.mutation.SetGender(s)
-	return cc
+func (_c *CharacterCreate) SetGender(v string) *CharacterCreate {
+	_c.mutation.SetGender(v)
+	return _c
 }
 
 // SetFilms sets the "films" field.
-func (cc *CharacterCreate) SetFilms(s []string) *CharacterCreate {
-	cc.mutation.SetFilms(s)
-	return cc
+func (_c *CharacterCreate) SetFilms(v []string) *CharacterCreate {
+	_c.mutation.SetFilms(v)
+	return _c
 }
 
 // SetCreated sets the "created" field.
-func (cc *CharacterCreate) SetCreated(t time.Time) *CharacterCreate {
-	cc.mutation.SetCreated(t)
-	return cc
+func (_c *CharacterCreate) SetCreated(v time.Time) *CharacterCreate {
+	_c.mutation.SetCreated(v)
+	return _c
 }
 
 // SetEdited sets the "edited" field.
-func (cc *CharacterCreate) SetEdited(t time.Time) *CharacterCreate {
-	cc.mutation.SetEdited(t)
-	return cc
+func (_c *CharacterCreate) SetEdited(v time.Time) *CharacterCreate {
+	_c.mutation.SetEdited(v)
+	return _c
 }
 
 // SetURL sets the "url" field.
-func (cc *CharacterCreate) SetURL(s string) *CharacterCreate {
-	cc.mutation.SetURL(s)
-	return cc
+func (_c *CharacterCreate) SetURL(v string) *CharacterCreate {
+	_c.mutation.SetURL(v)
+	return _c
 }
 
 // AddFilmIDs adds the "film" edge to the Movie entity by IDs.
-func (cc *CharacterCreate) AddFilmIDs(ids ...int) *CharacterCreate {
-	cc.mutation.AddFilmIDs(ids...)
-	return cc
+func (_c *CharacterCreate) AddFilmIDs(ids ...int) *CharacterCreate {
+	_c.mutation.AddFilmIDs(ids...)
+	return _c
 }
 
 // AddFilm adds the "film" edges to the Movie entity.
-func (cc *CharacterCreate) AddFilm(m ...*Movie) *CharacterCreate {
-	ids := make([]int, len(m))
-	for i := range m {
-		ids[i] = m[i].ID
+func (_c *CharacterCreate) AddFilm(v ...*Movie) *CharacterCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cc.AddFilmIDs(ids...)
+	return _c.AddFilmIDs(ids...)
 }
 
 // Mutation returns the CharacterMutation object of the builder.
-func (cc *CharacterCreate) Mutation() *CharacterMutation {
-	return cc.mutation
+func (_c *CharacterCreate) Mutation() *CharacterMutation {
+	return _c.mutation
 }
 
 // Save creates the Character in the database.
-func (cc *CharacterCreate) Save(ctx context.Context) (*Character, error) {
-	var (
-		err  error
-		node *Character
-	)
-	cc.defaults()
-	if len(cc.hooks) == 0 {
-		if err = cc.check(); err != nil {
-			return nil, err
-		}
-		node, err = cc.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*CharacterMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			if err = cc.check(); err != nil {
-				return nil, err
-			}
-			cc.mutation = mutation
-			if node, err = cc.sqlSave(ctx); err != nil {
-				return nil, err
-			}
-			mutation.id = &node.ID
-			mutation.done = true
-			return node, err
-		})
-		for i := len(cc.hooks) - 1; i >= 0; i-- {
-			if cc.hooks[i] == nil {
-				return nil, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = cc.hooks[i](mut)
-		}
-		v, err := mut.Mutate(ctx, cc.mutation)
-		if err != nil {
-			return nil, err
-		}
-		nv, ok := v.(*Character)
-		if !ok {
-			return nil, fmt.Errorf("unexpected node type %T returned from CharacterMutation", v)
-		}
-		node = nv
-	}
-	return node, err
+func (_c *CharacterCreate) Save(ctx context.Context) (*Character, error) {
+	_c.defaults()
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (cc *CharacterCreate) SaveX(ctx context.Context) *Character {
-	v, err := cc.Save(ctx)
+func (_c *CharacterCreate) SaveX(ctx context.Context) *Character {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -179,70 +137,73 @@ func (cc *CharacterCreate) SaveX(ctx context.Context) *Character {
 }
 
 // Exec executes the query.
-func (cc *CharacterCreate) Exec(ctx context.Context) error {
-	_, err := cc.Save(ctx)
+func (_c *CharacterCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cc *CharacterCreate) ExecX(ctx context.Context) {
-	if err := cc.Exec(ctx); err != nil {
+func (_c *CharacterCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // defaults sets the default values of the builder before save.
-func (cc *CharacterCreate) defaults() {
-	if _, ok := cc.mutation.Name(); !ok {
+func (_c *CharacterCreate) defaults() {
+	if _, ok := _c.mutation.Name(); !ok {
 		v := character.DefaultName
-		cc.mutation.SetName(v)
+		_c.mutation.SetName(v)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cc *CharacterCreate) check() error {
-	if _, ok := cc.mutation.Name(); !ok {
+func (_c *CharacterCreate) check() error {
+	if _, ok := _c.mutation.Name(); !ok {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "Character.name"`)}
 	}
-	if _, ok := cc.mutation.Height(); !ok {
+	if _, ok := _c.mutation.Height(); !ok {
 		return &ValidationError{Name: "height", err: errors.New(`ent: missing required field "Character.height"`)}
 	}
-	if _, ok := cc.mutation.Mass(); !ok {
+	if _, ok := _c.mutation.Mass(); !ok {
 		return &ValidationError{Name: "mass", err: errors.New(`ent: missing required field "Character.mass"`)}
 	}
-	if _, ok := cc.mutation.HairColor(); !ok {
+	if _, ok := _c.mutation.HairColor(); !ok {
 		return &ValidationError{Name: "hair_color", err: errors.New(`ent: missing required field "Character.hair_color"`)}
 	}
-	if _, ok := cc.mutation.SkinColor(); !ok {
+	if _, ok := _c.mutation.SkinColor(); !ok {
 		return &ValidationError{Name: "skin_color", err: errors.New(`ent: missing required field "Character.skin_color"`)}
 	}
-	if _, ok := cc.mutation.EyeColor(); !ok {
+	if _, ok := _c.mutation.EyeColor(); !ok {
 		return &ValidationError{Name: "eye_color", err: errors.New(`ent: missing required field "Character.eye_color"`)}
 	}
-	if _, ok := cc.mutation.BirthYear(); !ok {
+	if _, ok := _c.mutation.BirthYear(); !ok {
 		return &ValidationError{Name: "birth_year", err: errors.New(`ent: missing required field "Character.birth_year"`)}
 	}
-	if _, ok := cc.mutation.Gender(); !ok {
+	if _, ok := _c.mutation.Gender(); !ok {
 		return &ValidationError{Name: "gender", err: errors.New(`ent: missing required field "Character.gender"`)}
 	}
-	if _, ok := cc.mutation.Films(); !ok {
+	if _, ok := _c.mutation.Films(); !ok {
 		return &ValidationError{Name: "films", err: errors.New(`ent: missing required field "Character.films"`)}
 	}
-	if _, ok := cc.mutation.Created(); !ok {
+	if _, ok := _c.mutation.Created(); !ok {
 		return &ValidationError{Name: "created", err: errors.New(`ent: missing required field "Character.created"`)}
 	}
-	if _, ok := cc.mutation.Edited(); !ok {
+	if _, ok := _c.mutation.Edited(); !ok {
 		return &ValidationError{Name: "edited", err: errors.New(`ent: missing required field "Character.edited"`)}
 	}
-	if _, ok := cc.mutation.URL(); !ok {
+	if _, ok := _c.mutation.URL(); !ok {
 		return &ValidationError{Name: "url", err: errors.New(`ent: missing required field "Character.url"`)}
 	}
 	return nil
 }
 
-func (cc *CharacterCreate) sqlSave(ctx context.Context) (*Character, error) {
-	_node, _spec := cc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, cc.driver, _spec); err != nil {
+func (_c *CharacterCreate) sqlSave(ctx context.Context) (*Character, error) {
+	if err := _c.check(); err != nil {
+		return nil, err
+	}
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -250,117 +211,65 @@ func (cc *CharacterCreate) sqlSave(ctx context.Context) (*Character, error) {
 	}
 	id := _spec.ID.Value.(int64)
 	_node.ID = int(id)
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (cc *CharacterCreate) createSpec() (*Character, *sqlgraph.CreateSpec) {
+func (_c *CharacterCreate) createSpec() (*Character, *sqlgraph.CreateSpec) {
 	var (
-		_node = &Character{config: cc.config}
-		_spec = &sqlgraph.CreateSpec{
-			Table: character.Table,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: character.FieldID,
-			},
-		}
+		_node = &Character{config: _c.config}
+		_spec = sqlgraph.NewCreateSpec(character.Table, sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt))
 	)
-	if value, ok := cc.mutation.Name(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldName,
-		})
+	if value, ok := _c.mutation.Name(); ok {
+		_spec.SetField(character.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
-	if value, ok := cc.mutation.Height(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHeight,
-		})
+	if value, ok := _c.mutation.Height(); ok {
+		_spec.SetField(character.FieldHeight, field.TypeString, value)
 		_node.Height = value
 	}
-	if value, ok := cc.mutation.Mass(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldMass,
-		})
+	if value, ok := _c.mutation.Mass(); ok {
+		_spec.SetField(character.FieldMass, field.TypeString, value)
 		_node.Mass = value
 	}
-	if value, ok := cc.mutation.HairColor(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldHairColor,
-		})
+	if value, ok := _c.mutation.HairColor(); ok {
+		_spec.SetField(character.FieldHairColor, field.TypeString, value)
 		_node.HairColor = value
 	}
-	if value, ok := cc.mutation.SkinColor(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldSkinColor,
-		})
+	if value, ok := _c.mutation.SkinColor(); ok {
+		_spec.SetField(character.FieldSkinColor, field.TypeString, value)
 		_node.SkinColor = value
 	}
-	if value, ok := cc.mutation.EyeColor(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldEyeColor,
-		})
+	if value, ok := _c.mutation.EyeColor(); ok {
+		_spec.SetField(character.FieldEyeColor, field.TypeString, value)
 		_node.EyeColor = value
 	}
-	if value, ok := cc.mutation.BirthYear(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldBirthYear,
-		})
+	if value, ok := _c.mutation.BirthYear(); ok {
+		_spec.SetField(character.FieldBirthYear, field.TypeString, value)
 		_node.BirthYear = value
 	}
-	if value, ok := cc.mutation.Gender(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldGender,
-		})
+	if value, ok := _c.mutation.Gender(); ok {
+		_spec.SetField(character.FieldGender, field.TypeString, value)
 		_node.Gender = value
 	}
-	if value, ok := cc.mutation.Films(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeJSON,
-			Value:  value,
-			Column: character.FieldFilms,
-		})
+	if value, ok := _c.mutation.Films(); ok {
+		_spec.SetField(character.FieldFilms, field.TypeJSON, value)
 		_node.Films = value
 	}
-	if value, ok := cc.mutation.Created(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldCreated,
-		})
+	if value, ok := _c.mutation.Created(); ok {
+		_spec.SetField(character.FieldCreated, field.TypeTime, value)
 		_node.Created = value
 	}
-	if value, ok := cc.mutation.Edited(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: character.FieldEdited,
-		})
+	if value, ok := _c.mutation.Edited(); ok {
+		_spec.SetField(character.FieldEdited, field.TypeTime, value)
 		_node.Edited = value
 	}
-	if value, ok := cc.mutation.URL(); ok {
-		_spec.Fields = append(_spec.Fields, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: character.FieldURL,
-		})
+	if value, ok := _c.mutation.URL(); ok {
+		_spec.SetField(character.FieldURL, field.TypeString, value)
 		_node.URL = value
 	}
-	if nodes := cc.mutation.FilmIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.FilmIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -368,10 +277,7 @@ func (cc *CharacterCreate) createSpec() (*Character, *sqlgraph.CreateSpec) {
 			Columns: character.FilmPrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -385,17 +291,21 @@ func (cc *CharacterCreate) createSpec() (*Character, *sqlgraph.CreateSpec) {
 // CharacterCreateBulk is the builder for creating many Character entities in bulk.
 type CharacterCreateBulk struct {
 	config
+	err      error
 	builders []*CharacterCreate
 }
 
 // Save creates the Character entities in the database.
-func (ccb *CharacterCreateBulk) Save(ctx context.Context) ([]*Character, error) {
-	specs := make([]*sqlgraph.CreateSpec, len(ccb.builders))
-	nodes := make([]*Character, len(ccb.builders))
-	mutators := make([]Mutator, len(ccb.builders))
-	for i := range ccb.builders {
+func (_c *CharacterCreateBulk) Save(ctx context.Context) ([]*Character, error) {
+	if _c.err != nil {
+		return nil, _c.err
+	}
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*Character, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := ccb.builders[i]
+			builder := _c.builders[i]
 			builder.defaults()
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*CharacterMutation)
@@ -406,14 +316,14 @@ func (ccb *CharacterCreateBulk) Save(ctx context.Context) ([]*Character, error) 
 					return nil, err
 				}
 				builder.mutation = mutation
-				nodes[i], specs[i] = builder.createSpec()
 				var err error
+				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, ccb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, ccb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -437,7 +347,7 @@ func (ccb *CharacterCreateBulk) Save(ctx context.Context) ([]*Character, error) 
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, ccb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -445,8 +355,8 @@ func (ccb *CharacterCreateBulk) Save(ctx context.Context) ([]*Character, error) 
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (ccb *CharacterCreateBulk) SaveX(ctx context.Context) []*Character {
-	v, err := ccb.Save(ctx)
+func (_c *CharacterCreateBulk) SaveX(ctx context.Context) []*Character {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -454,14 +364,14 @@ func (ccb *CharacterCreateBulk) SaveX(ctx context.Context) []*Character {
 }
 
 // Exec executes the query.
-func (ccb *CharacterCreateBulk) Exec(ctx context.Context) error {
-	_, err := ccb.Save(ctx)
+func (_c *CharacterCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ccb *CharacterCreateBulk) ExecX(ctx context.Context) {
-	if err := ccb.Exec(ctx); err != nil {
+func (_c *CharacterCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }

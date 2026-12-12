@@ -10,6 +10,7 @@ import (
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"entgo.io/ent/dialect/sql/sqljson"
 	"entgo.io/ent/schema/field"
 	"github.com/samuelagm/moviex/ent/character"
 	"github.com/samuelagm/moviex/ent/comment"
@@ -25,212 +26,241 @@ type MovieUpdate struct {
 }
 
 // Where appends a list predicates to the MovieUpdate builder.
-func (mu *MovieUpdate) Where(ps ...predicate.Movie) *MovieUpdate {
-	mu.mutation.Where(ps...)
-	return mu
+func (_u *MovieUpdate) Where(ps ...predicate.Movie) *MovieUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetTitle sets the "title" field.
-func (mu *MovieUpdate) SetTitle(s string) *MovieUpdate {
-	mu.mutation.SetTitle(s)
-	return mu
+func (_u *MovieUpdate) SetTitle(v string) *MovieUpdate {
+	_u.mutation.SetTitle(v)
+	return _u
 }
 
 // SetNillableTitle sets the "title" field if the given value is not nil.
-func (mu *MovieUpdate) SetNillableTitle(s *string) *MovieUpdate {
-	if s != nil {
-		mu.SetTitle(*s)
+func (_u *MovieUpdate) SetNillableTitle(v *string) *MovieUpdate {
+	if v != nil {
+		_u.SetTitle(*v)
 	}
-	return mu
+	return _u
 }
 
 // SetEpisodeID sets the "episode_id" field.
-func (mu *MovieUpdate) SetEpisodeID(i int) *MovieUpdate {
-	mu.mutation.ResetEpisodeID()
-	mu.mutation.SetEpisodeID(i)
-	return mu
+func (_u *MovieUpdate) SetEpisodeID(v int) *MovieUpdate {
+	_u.mutation.ResetEpisodeID()
+	_u.mutation.SetEpisodeID(v)
+	return _u
 }
 
-// AddEpisodeID adds i to the "episode_id" field.
-func (mu *MovieUpdate) AddEpisodeID(i int) *MovieUpdate {
-	mu.mutation.AddEpisodeID(i)
-	return mu
+// SetNillableEpisodeID sets the "episode_id" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableEpisodeID(v *int) *MovieUpdate {
+	if v != nil {
+		_u.SetEpisodeID(*v)
+	}
+	return _u
+}
+
+// AddEpisodeID adds value to the "episode_id" field.
+func (_u *MovieUpdate) AddEpisodeID(v int) *MovieUpdate {
+	_u.mutation.AddEpisodeID(v)
+	return _u
 }
 
 // SetOpeningCrawl sets the "opening_crawl" field.
-func (mu *MovieUpdate) SetOpeningCrawl(s string) *MovieUpdate {
-	mu.mutation.SetOpeningCrawl(s)
-	return mu
+func (_u *MovieUpdate) SetOpeningCrawl(v string) *MovieUpdate {
+	_u.mutation.SetOpeningCrawl(v)
+	return _u
 }
 
 // SetNillableOpeningCrawl sets the "opening_crawl" field if the given value is not nil.
-func (mu *MovieUpdate) SetNillableOpeningCrawl(s *string) *MovieUpdate {
-	if s != nil {
-		mu.SetOpeningCrawl(*s)
+func (_u *MovieUpdate) SetNillableOpeningCrawl(v *string) *MovieUpdate {
+	if v != nil {
+		_u.SetOpeningCrawl(*v)
 	}
-	return mu
+	return _u
 }
 
 // SetDirector sets the "director" field.
-func (mu *MovieUpdate) SetDirector(s string) *MovieUpdate {
-	mu.mutation.SetDirector(s)
-	return mu
+func (_u *MovieUpdate) SetDirector(v string) *MovieUpdate {
+	_u.mutation.SetDirector(v)
+	return _u
+}
+
+// SetNillableDirector sets the "director" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableDirector(v *string) *MovieUpdate {
+	if v != nil {
+		_u.SetDirector(*v)
+	}
+	return _u
 }
 
 // SetProducer sets the "producer" field.
-func (mu *MovieUpdate) SetProducer(s string) *MovieUpdate {
-	mu.mutation.SetProducer(s)
-	return mu
+func (_u *MovieUpdate) SetProducer(v string) *MovieUpdate {
+	_u.mutation.SetProducer(v)
+	return _u
+}
+
+// SetNillableProducer sets the "producer" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableProducer(v *string) *MovieUpdate {
+	if v != nil {
+		_u.SetProducer(*v)
+	}
+	return _u
 }
 
 // SetReleaseDate sets the "release_date" field.
-func (mu *MovieUpdate) SetReleaseDate(t time.Time) *MovieUpdate {
-	mu.mutation.SetReleaseDate(t)
-	return mu
+func (_u *MovieUpdate) SetReleaseDate(v time.Time) *MovieUpdate {
+	_u.mutation.SetReleaseDate(v)
+	return _u
+}
+
+// SetNillableReleaseDate sets the "release_date" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableReleaseDate(v *time.Time) *MovieUpdate {
+	if v != nil {
+		_u.SetReleaseDate(*v)
+	}
+	return _u
 }
 
 // SetCharacters sets the "characters" field.
-func (mu *MovieUpdate) SetCharacters(s []string) *MovieUpdate {
-	mu.mutation.SetCharacters(s)
-	return mu
+func (_u *MovieUpdate) SetCharacters(v []string) *MovieUpdate {
+	_u.mutation.SetCharacters(v)
+	return _u
+}
+
+// AppendCharacters appends value to the "characters" field.
+func (_u *MovieUpdate) AppendCharacters(v []string) *MovieUpdate {
+	_u.mutation.AppendCharacters(v)
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (mu *MovieUpdate) SetCreated(t time.Time) *MovieUpdate {
-	mu.mutation.SetCreated(t)
-	return mu
+func (_u *MovieUpdate) SetCreated(v time.Time) *MovieUpdate {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableCreated(v *time.Time) *MovieUpdate {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetEdited sets the "edited" field.
-func (mu *MovieUpdate) SetEdited(t time.Time) *MovieUpdate {
-	mu.mutation.SetEdited(t)
-	return mu
+func (_u *MovieUpdate) SetEdited(v time.Time) *MovieUpdate {
+	_u.mutation.SetEdited(v)
+	return _u
+}
+
+// SetNillableEdited sets the "edited" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableEdited(v *time.Time) *MovieUpdate {
+	if v != nil {
+		_u.SetEdited(*v)
+	}
+	return _u
 }
 
 // SetURL sets the "url" field.
-func (mu *MovieUpdate) SetURL(s string) *MovieUpdate {
-	mu.mutation.SetURL(s)
-	return mu
+func (_u *MovieUpdate) SetURL(v string) *MovieUpdate {
+	_u.mutation.SetURL(v)
+	return _u
+}
+
+// SetNillableURL sets the "url" field if the given value is not nil.
+func (_u *MovieUpdate) SetNillableURL(v *string) *MovieUpdate {
+	if v != nil {
+		_u.SetURL(*v)
+	}
+	return _u
 }
 
 // AddPersonIDs adds the "people" edge to the Character entity by IDs.
-func (mu *MovieUpdate) AddPersonIDs(ids ...int) *MovieUpdate {
-	mu.mutation.AddPersonIDs(ids...)
-	return mu
+func (_u *MovieUpdate) AddPersonIDs(ids ...int) *MovieUpdate {
+	_u.mutation.AddPersonIDs(ids...)
+	return _u
 }
 
 // AddPeople adds the "people" edges to the Character entity.
-func (mu *MovieUpdate) AddPeople(c ...*Character) *MovieUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdate) AddPeople(v ...*Character) *MovieUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return mu.AddPersonIDs(ids...)
+	return _u.AddPersonIDs(ids...)
 }
 
 // AddCommentIDs adds the "comments" edge to the Comment entity by IDs.
-func (mu *MovieUpdate) AddCommentIDs(ids ...int) *MovieUpdate {
-	mu.mutation.AddCommentIDs(ids...)
-	return mu
+func (_u *MovieUpdate) AddCommentIDs(ids ...int) *MovieUpdate {
+	_u.mutation.AddCommentIDs(ids...)
+	return _u
 }
 
 // AddComments adds the "comments" edges to the Comment entity.
-func (mu *MovieUpdate) AddComments(c ...*Comment) *MovieUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdate) AddComments(v ...*Comment) *MovieUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return mu.AddCommentIDs(ids...)
+	return _u.AddCommentIDs(ids...)
 }
 
 // Mutation returns the MovieMutation object of the builder.
-func (mu *MovieUpdate) Mutation() *MovieMutation {
-	return mu.mutation
+func (_u *MovieUpdate) Mutation() *MovieMutation {
+	return _u.mutation
 }
 
 // ClearPeople clears all "people" edges to the Character entity.
-func (mu *MovieUpdate) ClearPeople() *MovieUpdate {
-	mu.mutation.ClearPeople()
-	return mu
+func (_u *MovieUpdate) ClearPeople() *MovieUpdate {
+	_u.mutation.ClearPeople()
+	return _u
 }
 
 // RemovePersonIDs removes the "people" edge to Character entities by IDs.
-func (mu *MovieUpdate) RemovePersonIDs(ids ...int) *MovieUpdate {
-	mu.mutation.RemovePersonIDs(ids...)
-	return mu
+func (_u *MovieUpdate) RemovePersonIDs(ids ...int) *MovieUpdate {
+	_u.mutation.RemovePersonIDs(ids...)
+	return _u
 }
 
 // RemovePeople removes "people" edges to Character entities.
-func (mu *MovieUpdate) RemovePeople(c ...*Character) *MovieUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdate) RemovePeople(v ...*Character) *MovieUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return mu.RemovePersonIDs(ids...)
+	return _u.RemovePersonIDs(ids...)
 }
 
 // ClearComments clears all "comments" edges to the Comment entity.
-func (mu *MovieUpdate) ClearComments() *MovieUpdate {
-	mu.mutation.ClearComments()
-	return mu
+func (_u *MovieUpdate) ClearComments() *MovieUpdate {
+	_u.mutation.ClearComments()
+	return _u
 }
 
 // RemoveCommentIDs removes the "comments" edge to Comment entities by IDs.
-func (mu *MovieUpdate) RemoveCommentIDs(ids ...int) *MovieUpdate {
-	mu.mutation.RemoveCommentIDs(ids...)
-	return mu
+func (_u *MovieUpdate) RemoveCommentIDs(ids ...int) *MovieUpdate {
+	_u.mutation.RemoveCommentIDs(ids...)
+	return _u
 }
 
 // RemoveComments removes "comments" edges to Comment entities.
-func (mu *MovieUpdate) RemoveComments(c ...*Comment) *MovieUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdate) RemoveComments(v ...*Comment) *MovieUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return mu.RemoveCommentIDs(ids...)
+	return _u.RemoveCommentIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (mu *MovieUpdate) Save(ctx context.Context) (int, error) {
-	var (
-		err      error
-		affected int
-	)
-	if len(mu.hooks) == 0 {
-		if err = mu.check(); err != nil {
-			return 0, err
-		}
-		affected, err = mu.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*MovieMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			if err = mu.check(); err != nil {
-				return 0, err
-			}
-			mu.mutation = mutation
-			affected, err = mu.sqlSave(ctx)
-			mutation.done = true
-			return affected, err
-		})
-		for i := len(mu.hooks) - 1; i >= 0; i-- {
-			if mu.hooks[i] == nil {
-				return 0, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = mu.hooks[i](mut)
-		}
-		if _, err := mut.Mutate(ctx, mu.mutation); err != nil {
-			return 0, err
-		}
-	}
-	return affected, err
+func (_u *MovieUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (mu *MovieUpdate) SaveX(ctx context.Context) int {
-	affected, err := mu.Save(ctx)
+func (_u *MovieUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -238,21 +268,21 @@ func (mu *MovieUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (mu *MovieUpdate) Exec(ctx context.Context) error {
-	_, err := mu.Save(ctx)
+func (_u *MovieUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (mu *MovieUpdate) ExecX(ctx context.Context) {
-	if err := mu.Exec(ctx); err != nil {
+func (_u *MovieUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (mu *MovieUpdate) check() error {
-	if v, ok := mu.mutation.EpisodeID(); ok {
+func (_u *MovieUpdate) check() error {
+	if v, ok := _u.mutation.EpisodeID(); ok {
 		if err := movie.EpisodeIDValidator(v); err != nil {
 			return &ValidationError{Name: "episode_id", err: fmt.Errorf(`ent: validator failed for field "Movie.episode_id": %w`, err)}
 		}
@@ -260,102 +290,57 @@ func (mu *MovieUpdate) check() error {
 	return nil
 }
 
-func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   movie.Table,
-			Columns: movie.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: movie.FieldID,
-			},
-		},
+func (_u *MovieUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
-	if ps := mu.mutation.predicates; len(ps) > 0 {
+	_spec := sqlgraph.NewUpdateSpec(movie.Table, movie.Columns, sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt))
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := mu.mutation.Title(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldTitle,
+	if value, ok := _u.mutation.Title(); ok {
+		_spec.SetField(movie.FieldTitle, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.EpisodeID(); ok {
+		_spec.SetField(movie.FieldEpisodeID, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.AddedEpisodeID(); ok {
+		_spec.AddField(movie.FieldEpisodeID, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.OpeningCrawl(); ok {
+		_spec.SetField(movie.FieldOpeningCrawl, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Director(); ok {
+		_spec.SetField(movie.FieldDirector, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Producer(); ok {
+		_spec.SetField(movie.FieldProducer, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.ReleaseDate(); ok {
+		_spec.SetField(movie.FieldReleaseDate, field.TypeTime, value)
+	}
+	if value, ok := _u.mutation.Characters(); ok {
+		_spec.SetField(movie.FieldCharacters, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedCharacters(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, movie.FieldCharacters, value)
 		})
 	}
-	if value, ok := mu.mutation.EpisodeID(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeInt,
-			Value:  value,
-			Column: movie.FieldEpisodeID,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(movie.FieldCreated, field.TypeTime, value)
 	}
-	if value, ok := mu.mutation.AddedEpisodeID(); ok {
-		_spec.Fields.Add = append(_spec.Fields.Add, &sqlgraph.FieldSpec{
-			Type:   field.TypeInt,
-			Value:  value,
-			Column: movie.FieldEpisodeID,
-		})
+	if value, ok := _u.mutation.Edited(); ok {
+		_spec.SetField(movie.FieldEdited, field.TypeTime, value)
 	}
-	if value, ok := mu.mutation.OpeningCrawl(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldOpeningCrawl,
-		})
+	if value, ok := _u.mutation.URL(); ok {
+		_spec.SetField(movie.FieldURL, field.TypeString, value)
 	}
-	if value, ok := mu.mutation.Director(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldDirector,
-		})
-	}
-	if value, ok := mu.mutation.Producer(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldProducer,
-		})
-	}
-	if value, ok := mu.mutation.ReleaseDate(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldReleaseDate,
-		})
-	}
-	if value, ok := mu.mutation.Characters(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeJSON,
-			Value:  value,
-			Column: movie.FieldCharacters,
-		})
-	}
-	if value, ok := mu.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldCreated,
-		})
-	}
-	if value, ok := mu.mutation.Edited(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldEdited,
-		})
-	}
-	if value, ok := mu.mutation.URL(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldURL,
-		})
-	}
-	if mu.mutation.PeopleCleared() {
+	if _u.mutation.PeopleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -363,15 +348,12 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := mu.mutation.RemovedPeopleIDs(); len(nodes) > 0 && !mu.mutation.PeopleCleared() {
+	if nodes := _u.mutation.RemovedPeopleIDs(); len(nodes) > 0 && !_u.mutation.PeopleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -379,10 +361,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -390,7 +369,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := mu.mutation.PeopleIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.PeopleIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -398,10 +377,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -409,7 +385,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if mu.mutation.CommentsCleared() {
+	if _u.mutation.CommentsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -417,15 +393,12 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := mu.mutation.RemovedCommentsIDs(); len(nodes) > 0 && !mu.mutation.CommentsCleared() {
+	if nodes := _u.mutation.RemovedCommentsIDs(); len(nodes) > 0 && !_u.mutation.CommentsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -433,10 +406,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -444,7 +414,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := mu.mutation.CommentsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CommentsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -452,10 +422,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -463,7 +430,7 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, mu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{movie.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -471,7 +438,8 @@ func (mu *MovieUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // MovieUpdateOne is the builder for updating a single Movie entity.
@@ -483,219 +451,248 @@ type MovieUpdateOne struct {
 }
 
 // SetTitle sets the "title" field.
-func (muo *MovieUpdateOne) SetTitle(s string) *MovieUpdateOne {
-	muo.mutation.SetTitle(s)
-	return muo
+func (_u *MovieUpdateOne) SetTitle(v string) *MovieUpdateOne {
+	_u.mutation.SetTitle(v)
+	return _u
 }
 
 // SetNillableTitle sets the "title" field if the given value is not nil.
-func (muo *MovieUpdateOne) SetNillableTitle(s *string) *MovieUpdateOne {
-	if s != nil {
-		muo.SetTitle(*s)
+func (_u *MovieUpdateOne) SetNillableTitle(v *string) *MovieUpdateOne {
+	if v != nil {
+		_u.SetTitle(*v)
 	}
-	return muo
+	return _u
 }
 
 // SetEpisodeID sets the "episode_id" field.
-func (muo *MovieUpdateOne) SetEpisodeID(i int) *MovieUpdateOne {
-	muo.mutation.ResetEpisodeID()
-	muo.mutation.SetEpisodeID(i)
-	return muo
+func (_u *MovieUpdateOne) SetEpisodeID(v int) *MovieUpdateOne {
+	_u.mutation.ResetEpisodeID()
+	_u.mutation.SetEpisodeID(v)
+	return _u
 }
 
-// AddEpisodeID adds i to the "episode_id" field.
-func (muo *MovieUpdateOne) AddEpisodeID(i int) *MovieUpdateOne {
-	muo.mutation.AddEpisodeID(i)
-	return muo
+// SetNillableEpisodeID sets the "episode_id" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableEpisodeID(v *int) *MovieUpdateOne {
+	if v != nil {
+		_u.SetEpisodeID(*v)
+	}
+	return _u
+}
+
+// AddEpisodeID adds value to the "episode_id" field.
+func (_u *MovieUpdateOne) AddEpisodeID(v int) *MovieUpdateOne {
+	_u.mutation.AddEpisodeID(v)
+	return _u
 }
 
 // SetOpeningCrawl sets the "opening_crawl" field.
-func (muo *MovieUpdateOne) SetOpeningCrawl(s string) *MovieUpdateOne {
-	muo.mutation.SetOpeningCrawl(s)
-	return muo
+func (_u *MovieUpdateOne) SetOpeningCrawl(v string) *MovieUpdateOne {
+	_u.mutation.SetOpeningCrawl(v)
+	return _u
 }
 
 // SetNillableOpeningCrawl sets the "opening_crawl" field if the given value is not nil.
-func (muo *MovieUpdateOne) SetNillableOpeningCrawl(s *string) *MovieUpdateOne {
-	if s != nil {
-		muo.SetOpeningCrawl(*s)
+func (_u *MovieUpdateOne) SetNillableOpeningCrawl(v *string) *MovieUpdateOne {
+	if v != nil {
+		_u.SetOpeningCrawl(*v)
 	}
-	return muo
+	return _u
 }
 
 // SetDirector sets the "director" field.
-func (muo *MovieUpdateOne) SetDirector(s string) *MovieUpdateOne {
-	muo.mutation.SetDirector(s)
-	return muo
+func (_u *MovieUpdateOne) SetDirector(v string) *MovieUpdateOne {
+	_u.mutation.SetDirector(v)
+	return _u
+}
+
+// SetNillableDirector sets the "director" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableDirector(v *string) *MovieUpdateOne {
+	if v != nil {
+		_u.SetDirector(*v)
+	}
+	return _u
 }
 
 // SetProducer sets the "producer" field.
-func (muo *MovieUpdateOne) SetProducer(s string) *MovieUpdateOne {
-	muo.mutation.SetProducer(s)
-	return muo
+func (_u *MovieUpdateOne) SetProducer(v string) *MovieUpdateOne {
+	_u.mutation.SetProducer(v)
+	return _u
+}
+
+// SetNillableProducer sets the "producer" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableProducer(v *string) *MovieUpdateOne {
+	if v != nil {
+		_u.SetProducer(*v)
+	}
+	return _u
 }
 
 // SetReleaseDate sets the "release_date" field.
-func (muo *MovieUpdateOne) SetReleaseDate(t time.Time) *MovieUpdateOne {
-	muo.mutation.SetReleaseDate(t)
-	return muo
+func (_u *MovieUpdateOne) SetReleaseDate(v time.Time) *MovieUpdateOne {
+	_u.mutation.SetReleaseDate(v)
+	return _u
+}
+
+// SetNillableReleaseDate sets the "release_date" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableReleaseDate(v *time.Time) *MovieUpdateOne {
+	if v != nil {
+		_u.SetReleaseDate(*v)
+	}
+	return _u
 }
 
 // SetCharacters sets the "characters" field.
-func (muo *MovieUpdateOne) SetCharacters(s []string) *MovieUpdateOne {
-	muo.mutation.SetCharacters(s)
-	return muo
+func (_u *MovieUpdateOne) SetCharacters(v []string) *MovieUpdateOne {
+	_u.mutation.SetCharacters(v)
+	return _u
+}
+
+// AppendCharacters appends value to the "characters" field.
+func (_u *MovieUpdateOne) AppendCharacters(v []string) *MovieUpdateOne {
+	_u.mutation.AppendCharacters(v)
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (muo *MovieUpdateOne) SetCreated(t time.Time) *MovieUpdateOne {
-	muo.mutation.SetCreated(t)
-	return muo
+func (_u *MovieUpdateOne) SetCreated(v time.Time) *MovieUpdateOne {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableCreated(v *time.Time) *MovieUpdateOne {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetEdited sets the "edited" field.
-func (muo *MovieUpdateOne) SetEdited(t time.Time) *MovieUpdateOne {
-	muo.mutation.SetEdited(t)
-	return muo
+func (_u *MovieUpdateOne) SetEdited(v time.Time) *MovieUpdateOne {
+	_u.mutation.SetEdited(v)
+	return _u
+}
+
+// SetNillableEdited sets the "edited" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableEdited(v *time.Time) *MovieUpdateOne {
+	if v != nil {
+		_u.SetEdited(*v)
+	}
+	return _u
 }
 
 // SetURL sets the "url" field.
-func (muo *MovieUpdateOne) SetURL(s string) *MovieUpdateOne {
-	muo.mutation.SetURL(s)
-	return muo
+func (_u *MovieUpdateOne) SetURL(v string) *MovieUpdateOne {
+	_u.mutation.SetURL(v)
+	return _u
+}
+
+// SetNillableURL sets the "url" field if the given value is not nil.
+func (_u *MovieUpdateOne) SetNillableURL(v *string) *MovieUpdateOne {
+	if v != nil {
+		_u.SetURL(*v)
+	}
+	return _u
 }
 
 // AddPersonIDs adds the "people" edge to the Character entity by IDs.
-func (muo *MovieUpdateOne) AddPersonIDs(ids ...int) *MovieUpdateOne {
-	muo.mutation.AddPersonIDs(ids...)
-	return muo
+func (_u *MovieUpdateOne) AddPersonIDs(ids ...int) *MovieUpdateOne {
+	_u.mutation.AddPersonIDs(ids...)
+	return _u
 }
 
 // AddPeople adds the "people" edges to the Character entity.
-func (muo *MovieUpdateOne) AddPeople(c ...*Character) *MovieUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdateOne) AddPeople(v ...*Character) *MovieUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return muo.AddPersonIDs(ids...)
+	return _u.AddPersonIDs(ids...)
 }
 
 // AddCommentIDs adds the "comments" edge to the Comment entity by IDs.
-func (muo *MovieUpdateOne) AddCommentIDs(ids ...int) *MovieUpdateOne {
-	muo.mutation.AddCommentIDs(ids...)
-	return muo
+func (_u *MovieUpdateOne) AddCommentIDs(ids ...int) *MovieUpdateOne {
+	_u.mutation.AddCommentIDs(ids...)
+	return _u
 }
 
 // AddComments adds the "comments" edges to the Comment entity.
-func (muo *MovieUpdateOne) AddComments(c ...*Comment) *MovieUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdateOne) AddComments(v ...*Comment) *MovieUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return muo.AddCommentIDs(ids...)
+	return _u.AddCommentIDs(ids...)
 }
 
 // Mutation returns the MovieMutation object of the builder.
-func (muo *MovieUpdateOne) Mutation() *MovieMutation {
-	return muo.mutation
+func (_u *MovieUpdateOne) Mutation() *MovieMutation {
+	return _u.mutation
 }
 
 // ClearPeople clears all "people" edges to the Character entity.
-func (muo *MovieUpdateOne) ClearPeople() *MovieUpdateOne {
-	muo.mutation.ClearPeople()
-	return muo
+func (_u *MovieUpdateOne) ClearPeople() *MovieUpdateOne {
+	_u.mutation.ClearPeople()
+	return _u
 }
 
 // RemovePersonIDs removes the "people" edge to Character entities by IDs.
-func (muo *MovieUpdateOne) RemovePersonIDs(ids ...int) *MovieUpdateOne {
-	muo.mutation.RemovePersonIDs(ids...)
-	return muo
+func (_u *MovieUpdateOne) RemovePersonIDs(ids ...int) *MovieUpdateOne {
+	_u.mutation.RemovePersonIDs(ids...)
+	return _u
 }
 
 // RemovePeople removes "people" edges to Character entities.
-func (muo *MovieUpdateOne) RemovePeople(c ...*Character) *MovieUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdateOne) RemovePeople(v ...*Character) *MovieUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return muo.RemovePersonIDs(ids...)
+	return _u.RemovePersonIDs(ids...)
 }
 
 // ClearComments clears all "comments" edges to the Comment entity.
-func (muo *MovieUpdateOne) ClearComments() *MovieUpdateOne {
-	muo.mutation.ClearComments()
-	return muo
+func (_u *MovieUpdateOne) ClearComments() *MovieUpdateOne {
+	_u.mutation.ClearComments()
+	return _u
 }
 
 // RemoveCommentIDs removes the "comments" edge to Comment entities by IDs.
-func (muo *MovieUpdateOne) RemoveCommentIDs(ids ...int) *MovieUpdateOne {
-	muo.mutation.RemoveCommentIDs(ids...)
-	return muo
+func (_u *MovieUpdateOne) RemoveCommentIDs(ids ...int) *MovieUpdateOne {
+	_u.mutation.RemoveCommentIDs(ids...)
+	return _u
 }
 
 // RemoveComments removes "comments" edges to Comment entities.
-func (muo *MovieUpdateOne) RemoveComments(c ...*Comment) *MovieUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *MovieUpdateOne) RemoveComments(v ...*Comment) *MovieUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return muo.RemoveCommentIDs(ids...)
+	return _u.RemoveCommentIDs(ids...)
+}
+
+// Where appends a list predicates to the MovieUpdate builder.
+func (_u *MovieUpdateOne) Where(ps ...predicate.Movie) *MovieUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (muo *MovieUpdateOne) Select(field string, fields ...string) *MovieUpdateOne {
-	muo.fields = append([]string{field}, fields...)
-	return muo
+func (_u *MovieUpdateOne) Select(field string, fields ...string) *MovieUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Movie entity.
-func (muo *MovieUpdateOne) Save(ctx context.Context) (*Movie, error) {
-	var (
-		err  error
-		node *Movie
-	)
-	if len(muo.hooks) == 0 {
-		if err = muo.check(); err != nil {
-			return nil, err
-		}
-		node, err = muo.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*MovieMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			if err = muo.check(); err != nil {
-				return nil, err
-			}
-			muo.mutation = mutation
-			node, err = muo.sqlSave(ctx)
-			mutation.done = true
-			return node, err
-		})
-		for i := len(muo.hooks) - 1; i >= 0; i-- {
-			if muo.hooks[i] == nil {
-				return nil, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = muo.hooks[i](mut)
-		}
-		v, err := mut.Mutate(ctx, muo.mutation)
-		if err != nil {
-			return nil, err
-		}
-		nv, ok := v.(*Movie)
-		if !ok {
-			return nil, fmt.Errorf("unexpected node type %T returned from MovieMutation", v)
-		}
-		node = nv
-	}
-	return node, err
+func (_u *MovieUpdateOne) Save(ctx context.Context) (*Movie, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (muo *MovieUpdateOne) SaveX(ctx context.Context) *Movie {
-	node, err := muo.Save(ctx)
+func (_u *MovieUpdateOne) SaveX(ctx context.Context) *Movie {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -703,21 +700,21 @@ func (muo *MovieUpdateOne) SaveX(ctx context.Context) *Movie {
 }
 
 // Exec executes the query on the entity.
-func (muo *MovieUpdateOne) Exec(ctx context.Context) error {
-	_, err := muo.Save(ctx)
+func (_u *MovieUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (muo *MovieUpdateOne) ExecX(ctx context.Context) {
-	if err := muo.Exec(ctx); err != nil {
+func (_u *MovieUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (muo *MovieUpdateOne) check() error {
-	if v, ok := muo.mutation.EpisodeID(); ok {
+func (_u *MovieUpdateOne) check() error {
+	if v, ok := _u.mutation.EpisodeID(); ok {
 		if err := movie.EpisodeIDValidator(v); err != nil {
 			return &ValidationError{Name: "episode_id", err: fmt.Errorf(`ent: validator failed for field "Movie.episode_id": %w`, err)}
 		}
@@ -725,23 +722,17 @@ func (muo *MovieUpdateOne) check() error {
 	return nil
 }
 
-func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   movie.Table,
-			Columns: movie.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: movie.FieldID,
-			},
-		},
+func (_u *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
-	id, ok := muo.mutation.ID()
+	_spec := sqlgraph.NewUpdateSpec(movie.Table, movie.Columns, sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt))
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Movie.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := muo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, movie.FieldID)
 		for _, f := range fields {
@@ -753,91 +744,52 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			}
 		}
 	}
-	if ps := muo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := muo.mutation.Title(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldTitle,
+	if value, ok := _u.mutation.Title(); ok {
+		_spec.SetField(movie.FieldTitle, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.EpisodeID(); ok {
+		_spec.SetField(movie.FieldEpisodeID, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.AddedEpisodeID(); ok {
+		_spec.AddField(movie.FieldEpisodeID, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.OpeningCrawl(); ok {
+		_spec.SetField(movie.FieldOpeningCrawl, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Director(); ok {
+		_spec.SetField(movie.FieldDirector, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Producer(); ok {
+		_spec.SetField(movie.FieldProducer, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.ReleaseDate(); ok {
+		_spec.SetField(movie.FieldReleaseDate, field.TypeTime, value)
+	}
+	if value, ok := _u.mutation.Characters(); ok {
+		_spec.SetField(movie.FieldCharacters, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedCharacters(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, movie.FieldCharacters, value)
 		})
 	}
-	if value, ok := muo.mutation.EpisodeID(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeInt,
-			Value:  value,
-			Column: movie.FieldEpisodeID,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(movie.FieldCreated, field.TypeTime, value)
 	}
-	if value, ok := muo.mutation.AddedEpisodeID(); ok {
-		_spec.Fields.Add = append(_spec.Fields.Add, &sqlgraph.FieldSpec{
-			Type:   field.TypeInt,
-			Value:  value,
-			Column: movie.FieldEpisodeID,
-		})
+	if value, ok := _u.mutation.Edited(); ok {
+		_spec.SetField(movie.FieldEdited, field.TypeTime, value)
 	}
-	if value, ok := muo.mutation.OpeningCrawl(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldOpeningCrawl,
-		})
+	if value, ok := _u.mutation.URL(); ok {
+		_spec.SetField(movie.FieldURL, field.TypeString, value)
 	}
-	if value, ok := muo.mutation.Director(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldDirector,
-		})
-	}
-	if value, ok := muo.mutation.Producer(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldProducer,
-		})
-	}
-	if value, ok := muo.mutation.ReleaseDate(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldReleaseDate,
-		})
-	}
-	if value, ok := muo.mutation.Characters(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeJSON,
-			Value:  value,
-			Column: movie.FieldCharacters,
-		})
-	}
-	if value, ok := muo.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldCreated,
-		})
-	}
-	if value, ok := muo.mutation.Edited(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: movie.FieldEdited,
-		})
-	}
-	if value, ok := muo.mutation.URL(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: movie.FieldURL,
-		})
-	}
-	if muo.mutation.PeopleCleared() {
+	if _u.mutation.PeopleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -845,15 +797,12 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := muo.mutation.RemovedPeopleIDs(); len(nodes) > 0 && !muo.mutation.PeopleCleared() {
+	if nodes := _u.mutation.RemovedPeopleIDs(); len(nodes) > 0 && !_u.mutation.PeopleCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -861,10 +810,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -872,7 +818,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := muo.mutation.PeopleIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.PeopleIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -880,10 +826,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: movie.PeoplePrimaryKey,
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: character.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(character.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -891,7 +834,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if muo.mutation.CommentsCleared() {
+	if _u.mutation.CommentsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -899,15 +842,12 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := muo.mutation.RemovedCommentsIDs(); len(nodes) > 0 && !muo.mutation.CommentsCleared() {
+	if nodes := _u.mutation.RemovedCommentsIDs(); len(nodes) > 0 && !_u.mutation.CommentsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -915,10 +855,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -926,7 +863,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := muo.mutation.CommentsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CommentsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -934,10 +871,7 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 			Columns: []string{movie.CommentsColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: comment.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -945,10 +879,10 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Movie{config: muo.config}
+	_node = &Movie{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, muo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{movie.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -956,5 +890,6 @@ func (muo *MovieUpdateOne) sqlSave(ctx context.Context) (_node *Movie, err error
 		}
 		return nil, err
 	}
+	_u.mutation.done = true
 	return _node, nil
 }

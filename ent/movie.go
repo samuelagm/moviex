@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/samuelagm/moviex/ent/movie"
 )
@@ -39,7 +40,8 @@ type Movie struct {
 	URL string `json:"url,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the MovieQuery when eager-loading is set.
-	Edges MovieEdges `json:"edges"`
+	Edges        MovieEdges `json:"edges"`
+	selectValues sql.SelectValues
 }
 
 // MovieEdges holds the relations/edges for other nodes in the graph.
@@ -72,8 +74,8 @@ func (e MovieEdges) CommentsOrErr() ([]*Comment, error) {
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
-func (*Movie) scanValues(columns []string) ([]interface{}, error) {
-	values := make([]interface{}, len(columns))
+func (*Movie) scanValues(columns []string) ([]any, error) {
+	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
 		case movie.FieldCharacters:
@@ -85,7 +87,7 @@ func (*Movie) scanValues(columns []string) ([]interface{}, error) {
 		case movie.FieldReleaseDate, movie.FieldCreated, movie.FieldEdited:
 			values[i] = new(sql.NullTime)
 		default:
-			return nil, fmt.Errorf("unexpected column %q for type Movie", columns[i])
+			values[i] = new(sql.UnknownType)
 		}
 	}
 	return values, nil
@@ -93,7 +95,7 @@ func (*Movie) scanValues(columns []string) ([]interface{}, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Movie fields.
-func (m *Movie) assignValues(columns []string, values []interface{}) error {
+func (_m *Movie) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -104,48 +106,48 @@ func (m *Movie) assignValues(columns []string, values []interface{}) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			m.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case movie.FieldTitle:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field title", values[i])
 			} else if value.Valid {
-				m.Title = value.String
+				_m.Title = value.String
 			}
 		case movie.FieldEpisodeID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field episode_id", values[i])
 			} else if value.Valid {
-				m.EpisodeID = int(value.Int64)
+				_m.EpisodeID = int(value.Int64)
 			}
 		case movie.FieldOpeningCrawl:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field opening_crawl", values[i])
 			} else if value.Valid {
-				m.OpeningCrawl = value.String
+				_m.OpeningCrawl = value.String
 			}
 		case movie.FieldDirector:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field director", values[i])
 			} else if value.Valid {
-				m.Director = value.String
+				_m.Director = value.String
 			}
 		case movie.FieldProducer:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field producer", values[i])
 			} else if value.Valid {
-				m.Producer = value.String
+				_m.Producer = value.String
 			}
 		case movie.FieldReleaseDate:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field release_date", values[i])
 			} else if value.Valid {
-				m.ReleaseDate = value.Time
+				_m.ReleaseDate = value.Time
 			}
 		case movie.FieldCharacters:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field characters", values[i])
 			} else if value != nil && len(*value) > 0 {
-				if err := json.Unmarshal(*value, &m.Characters); err != nil {
+				if err := json.Unmarshal(*value, &_m.Characters); err != nil {
 					return fmt.Errorf("unmarshal field characters: %w", err)
 				}
 			}
@@ -153,96 +155,98 @@ func (m *Movie) assignValues(columns []string, values []interface{}) error {
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field created", values[i])
 			} else if value.Valid {
-				m.Created = value.Time
+				_m.Created = value.Time
 			}
 		case movie.FieldEdited:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field edited", values[i])
 			} else if value.Valid {
-				m.Edited = value.Time
+				_m.Edited = value.Time
 			}
 		case movie.FieldURL:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field url", values[i])
 			} else if value.Valid {
-				m.URL = value.String
+				_m.URL = value.String
 			}
+		default:
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
 }
 
+// Value returns the ent.Value that was dynamically selected and assigned to the Movie.
+// This includes values selected through modifiers, order, etc.
+func (_m *Movie) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
+}
+
 // QueryPeople queries the "people" edge of the Movie entity.
-func (m *Movie) QueryPeople() *CharacterQuery {
-	return (&MovieClient{config: m.config}).QueryPeople(m)
+func (_m *Movie) QueryPeople() *CharacterQuery {
+	return NewMovieClient(_m.config).QueryPeople(_m)
 }
 
 // QueryComments queries the "comments" edge of the Movie entity.
-func (m *Movie) QueryComments() *CommentQuery {
-	return (&MovieClient{config: m.config}).QueryComments(m)
+func (_m *Movie) QueryComments() *CommentQuery {
+	return NewMovieClient(_m.config).QueryComments(_m)
 }
 
 // Update returns a builder for updating this Movie.
 // Note that you need to call Movie.Unwrap() before calling this method if this Movie
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (m *Movie) Update() *MovieUpdateOne {
-	return (&MovieClient{config: m.config}).UpdateOne(m)
+func (_m *Movie) Update() *MovieUpdateOne {
+	return NewMovieClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Movie entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (m *Movie) Unwrap() *Movie {
-	_tx, ok := m.config.driver.(*txDriver)
+func (_m *Movie) Unwrap() *Movie {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Movie is not a transactional entity")
 	}
-	m.config.driver = _tx.drv
-	return m
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (m *Movie) String() string {
+func (_m *Movie) String() string {
 	var builder strings.Builder
 	builder.WriteString("Movie(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", m.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("title=")
-	builder.WriteString(m.Title)
+	builder.WriteString(_m.Title)
 	builder.WriteString(", ")
 	builder.WriteString("episode_id=")
-	builder.WriteString(fmt.Sprintf("%v", m.EpisodeID))
+	builder.WriteString(fmt.Sprintf("%v", _m.EpisodeID))
 	builder.WriteString(", ")
 	builder.WriteString("opening_crawl=")
-	builder.WriteString(m.OpeningCrawl)
+	builder.WriteString(_m.OpeningCrawl)
 	builder.WriteString(", ")
 	builder.WriteString("director=")
-	builder.WriteString(m.Director)
+	builder.WriteString(_m.Director)
 	builder.WriteString(", ")
 	builder.WriteString("producer=")
-	builder.WriteString(m.Producer)
+	builder.WriteString(_m.Producer)
 	builder.WriteString(", ")
 	builder.WriteString("release_date=")
-	builder.WriteString(m.ReleaseDate.Format(time.ANSIC))
+	builder.WriteString(_m.ReleaseDate.Format(time.ANSIC))
 	builder.WriteString(", ")
 	builder.WriteString("characters=")
-	builder.WriteString(fmt.Sprintf("%v", m.Characters))
+	builder.WriteString(fmt.Sprintf("%v", _m.Characters))
 	builder.WriteString(", ")
 	builder.WriteString("created=")
-	builder.WriteString(m.Created.Format(time.ANSIC))
+	builder.WriteString(_m.Created.Format(time.ANSIC))
 	builder.WriteString(", ")
 	builder.WriteString("edited=")
-	builder.WriteString(m.Edited.Format(time.ANSIC))
+	builder.WriteString(_m.Edited.Format(time.ANSIC))
 	builder.WriteString(", ")
 	builder.WriteString("url=")
-	builder.WriteString(m.URL)
+	builder.WriteString(_m.URL)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // Movies is a parsable slice of Movie.
 type Movies []*Movie
-
-func (m Movies) config(cfg config) {
-	for _i := range m {
-		m[_i].config = cfg
-	}
-}

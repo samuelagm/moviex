@@ -25,6 +25,13 @@ func init() {
 }
 
 func Load(ctx context.Context, entC *ent.Client) {
+	// A persistent database keeps its data across starts: seed it only once.
+	if n, err := entC.Character.Query().Count(ctx); err != nil {
+		log.Fatalf("checking seed data: %v", err)
+	} else if n > 0 {
+		log.Printf("seed data present (%d characters), skipping download", n)
+		return
+	}
 	downloadCharacters(ctx, entC)
 	downloadFilms(ctx, entC)
 }

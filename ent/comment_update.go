@@ -24,106 +24,105 @@ type CommentUpdate struct {
 }
 
 // Where appends a list predicates to the CommentUpdate builder.
-func (cu *CommentUpdate) Where(ps ...predicate.Comment) *CommentUpdate {
-	cu.mutation.Where(ps...)
-	return cu
+func (_u *CommentUpdate) Where(ps ...predicate.Comment) *CommentUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetName sets the "name" field.
-func (cu *CommentUpdate) SetName(s string) *CommentUpdate {
-	cu.mutation.SetName(s)
-	return cu
+func (_u *CommentUpdate) SetName(v string) *CommentUpdate {
+	_u.mutation.SetName(v)
+	return _u
+}
+
+// SetNillableName sets the "name" field if the given value is not nil.
+func (_u *CommentUpdate) SetNillableName(v *string) *CommentUpdate {
+	if v != nil {
+		_u.SetName(*v)
+	}
+	return _u
 }
 
 // SetText sets the "text" field.
-func (cu *CommentUpdate) SetText(s string) *CommentUpdate {
-	cu.mutation.SetText(s)
-	return cu
+func (_u *CommentUpdate) SetText(v string) *CommentUpdate {
+	_u.mutation.SetText(v)
+	return _u
+}
+
+// SetNillableText sets the "text" field if the given value is not nil.
+func (_u *CommentUpdate) SetNillableText(v *string) *CommentUpdate {
+	if v != nil {
+		_u.SetText(*v)
+	}
+	return _u
 }
 
 // SetIP sets the "ip" field.
-func (cu *CommentUpdate) SetIP(s string) *CommentUpdate {
-	cu.mutation.SetIP(s)
-	return cu
+func (_u *CommentUpdate) SetIP(v string) *CommentUpdate {
+	_u.mutation.SetIP(v)
+	return _u
+}
+
+// SetNillableIP sets the "ip" field if the given value is not nil.
+func (_u *CommentUpdate) SetNillableIP(v *string) *CommentUpdate {
+	if v != nil {
+		_u.SetIP(*v)
+	}
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (cu *CommentUpdate) SetCreated(t time.Time) *CommentUpdate {
-	cu.mutation.SetCreated(t)
-	return cu
+func (_u *CommentUpdate) SetCreated(v time.Time) *CommentUpdate {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *CommentUpdate) SetNillableCreated(v *time.Time) *CommentUpdate {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetFilmID sets the "film" edge to the Movie entity by ID.
-func (cu *CommentUpdate) SetFilmID(id int) *CommentUpdate {
-	cu.mutation.SetFilmID(id)
-	return cu
+func (_u *CommentUpdate) SetFilmID(id int) *CommentUpdate {
+	_u.mutation.SetFilmID(id)
+	return _u
 }
 
 // SetNillableFilmID sets the "film" edge to the Movie entity by ID if the given value is not nil.
-func (cu *CommentUpdate) SetNillableFilmID(id *int) *CommentUpdate {
+func (_u *CommentUpdate) SetNillableFilmID(id *int) *CommentUpdate {
 	if id != nil {
-		cu = cu.SetFilmID(*id)
+		_u = _u.SetFilmID(*id)
 	}
-	return cu
+	return _u
 }
 
 // SetFilm sets the "film" edge to the Movie entity.
-func (cu *CommentUpdate) SetFilm(m *Movie) *CommentUpdate {
-	return cu.SetFilmID(m.ID)
+func (_u *CommentUpdate) SetFilm(v *Movie) *CommentUpdate {
+	return _u.SetFilmID(v.ID)
 }
 
 // Mutation returns the CommentMutation object of the builder.
-func (cu *CommentUpdate) Mutation() *CommentMutation {
-	return cu.mutation
+func (_u *CommentUpdate) Mutation() *CommentMutation {
+	return _u.mutation
 }
 
 // ClearFilm clears the "film" edge to the Movie entity.
-func (cu *CommentUpdate) ClearFilm() *CommentUpdate {
-	cu.mutation.ClearFilm()
-	return cu
+func (_u *CommentUpdate) ClearFilm() *CommentUpdate {
+	_u.mutation.ClearFilm()
+	return _u
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (cu *CommentUpdate) Save(ctx context.Context) (int, error) {
-	var (
-		err      error
-		affected int
-	)
-	if len(cu.hooks) == 0 {
-		if err = cu.check(); err != nil {
-			return 0, err
-		}
-		affected, err = cu.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*CommentMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			if err = cu.check(); err != nil {
-				return 0, err
-			}
-			cu.mutation = mutation
-			affected, err = cu.sqlSave(ctx)
-			mutation.done = true
-			return affected, err
-		})
-		for i := len(cu.hooks) - 1; i >= 0; i-- {
-			if cu.hooks[i] == nil {
-				return 0, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = cu.hooks[i](mut)
-		}
-		if _, err := mut.Mutate(ctx, cu.mutation); err != nil {
-			return 0, err
-		}
-	}
-	return affected, err
+func (_u *CommentUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cu *CommentUpdate) SaveX(ctx context.Context) int {
-	affected, err := cu.Save(ctx)
+func (_u *CommentUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -131,21 +130,21 @@ func (cu *CommentUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (cu *CommentUpdate) Exec(ctx context.Context) error {
-	_, err := cu.Save(ctx)
+func (_u *CommentUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cu *CommentUpdate) ExecX(ctx context.Context) {
-	if err := cu.Exec(ctx); err != nil {
+func (_u *CommentUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cu *CommentUpdate) check() error {
-	if v, ok := cu.mutation.Text(); ok {
+func (_u *CommentUpdate) check() error {
+	if v, ok := _u.mutation.Text(); ok {
 		if err := comment.TextValidator(v); err != nil {
 			return &ValidationError{Name: "text", err: fmt.Errorf(`ent: validator failed for field "Comment.text": %w`, err)}
 		}
@@ -153,53 +152,31 @@ func (cu *CommentUpdate) check() error {
 	return nil
 }
 
-func (cu *CommentUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   comment.Table,
-			Columns: comment.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: comment.FieldID,
-			},
-		},
+func (_u *CommentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
-	if ps := cu.mutation.predicates; len(ps) > 0 {
+	_spec := sqlgraph.NewUpdateSpec(comment.Table, comment.Columns, sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt))
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cu.mutation.Name(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldName,
-		})
+	if value, ok := _u.mutation.Name(); ok {
+		_spec.SetField(comment.FieldName, field.TypeString, value)
 	}
-	if value, ok := cu.mutation.Text(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldText,
-		})
+	if value, ok := _u.mutation.Text(); ok {
+		_spec.SetField(comment.FieldText, field.TypeString, value)
 	}
-	if value, ok := cu.mutation.IP(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldIP,
-		})
+	if value, ok := _u.mutation.IP(); ok {
+		_spec.SetField(comment.FieldIP, field.TypeString, value)
 	}
-	if value, ok := cu.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: comment.FieldCreated,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(comment.FieldCreated, field.TypeTime, value)
 	}
-	if cu.mutation.FilmCleared() {
+	if _u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -207,15 +184,12 @@ func (cu *CommentUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: []string{comment.FilmColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.FilmIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.FilmIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -223,10 +197,7 @@ func (cu *CommentUpdate) sqlSave(ctx context.Context) (n int, err error) {
 			Columns: []string{comment.FilmColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -234,7 +205,7 @@ func (cu *CommentUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, cu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{comment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -242,7 +213,8 @@ func (cu *CommentUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // CommentUpdateOne is the builder for updating a single Comment entity.
@@ -254,113 +226,112 @@ type CommentUpdateOne struct {
 }
 
 // SetName sets the "name" field.
-func (cuo *CommentUpdateOne) SetName(s string) *CommentUpdateOne {
-	cuo.mutation.SetName(s)
-	return cuo
+func (_u *CommentUpdateOne) SetName(v string) *CommentUpdateOne {
+	_u.mutation.SetName(v)
+	return _u
+}
+
+// SetNillableName sets the "name" field if the given value is not nil.
+func (_u *CommentUpdateOne) SetNillableName(v *string) *CommentUpdateOne {
+	if v != nil {
+		_u.SetName(*v)
+	}
+	return _u
 }
 
 // SetText sets the "text" field.
-func (cuo *CommentUpdateOne) SetText(s string) *CommentUpdateOne {
-	cuo.mutation.SetText(s)
-	return cuo
+func (_u *CommentUpdateOne) SetText(v string) *CommentUpdateOne {
+	_u.mutation.SetText(v)
+	return _u
+}
+
+// SetNillableText sets the "text" field if the given value is not nil.
+func (_u *CommentUpdateOne) SetNillableText(v *string) *CommentUpdateOne {
+	if v != nil {
+		_u.SetText(*v)
+	}
+	return _u
 }
 
 // SetIP sets the "ip" field.
-func (cuo *CommentUpdateOne) SetIP(s string) *CommentUpdateOne {
-	cuo.mutation.SetIP(s)
-	return cuo
+func (_u *CommentUpdateOne) SetIP(v string) *CommentUpdateOne {
+	_u.mutation.SetIP(v)
+	return _u
+}
+
+// SetNillableIP sets the "ip" field if the given value is not nil.
+func (_u *CommentUpdateOne) SetNillableIP(v *string) *CommentUpdateOne {
+	if v != nil {
+		_u.SetIP(*v)
+	}
+	return _u
 }
 
 // SetCreated sets the "created" field.
-func (cuo *CommentUpdateOne) SetCreated(t time.Time) *CommentUpdateOne {
-	cuo.mutation.SetCreated(t)
-	return cuo
+func (_u *CommentUpdateOne) SetCreated(v time.Time) *CommentUpdateOne {
+	_u.mutation.SetCreated(v)
+	return _u
+}
+
+// SetNillableCreated sets the "created" field if the given value is not nil.
+func (_u *CommentUpdateOne) SetNillableCreated(v *time.Time) *CommentUpdateOne {
+	if v != nil {
+		_u.SetCreated(*v)
+	}
+	return _u
 }
 
 // SetFilmID sets the "film" edge to the Movie entity by ID.
-func (cuo *CommentUpdateOne) SetFilmID(id int) *CommentUpdateOne {
-	cuo.mutation.SetFilmID(id)
-	return cuo
+func (_u *CommentUpdateOne) SetFilmID(id int) *CommentUpdateOne {
+	_u.mutation.SetFilmID(id)
+	return _u
 }
 
 // SetNillableFilmID sets the "film" edge to the Movie entity by ID if the given value is not nil.
-func (cuo *CommentUpdateOne) SetNillableFilmID(id *int) *CommentUpdateOne {
+func (_u *CommentUpdateOne) SetNillableFilmID(id *int) *CommentUpdateOne {
 	if id != nil {
-		cuo = cuo.SetFilmID(*id)
+		_u = _u.SetFilmID(*id)
 	}
-	return cuo
+	return _u
 }
 
 // SetFilm sets the "film" edge to the Movie entity.
-func (cuo *CommentUpdateOne) SetFilm(m *Movie) *CommentUpdateOne {
-	return cuo.SetFilmID(m.ID)
+func (_u *CommentUpdateOne) SetFilm(v *Movie) *CommentUpdateOne {
+	return _u.SetFilmID(v.ID)
 }
 
 // Mutation returns the CommentMutation object of the builder.
-func (cuo *CommentUpdateOne) Mutation() *CommentMutation {
-	return cuo.mutation
+func (_u *CommentUpdateOne) Mutation() *CommentMutation {
+	return _u.mutation
 }
 
 // ClearFilm clears the "film" edge to the Movie entity.
-func (cuo *CommentUpdateOne) ClearFilm() *CommentUpdateOne {
-	cuo.mutation.ClearFilm()
-	return cuo
+func (_u *CommentUpdateOne) ClearFilm() *CommentUpdateOne {
+	_u.mutation.ClearFilm()
+	return _u
+}
+
+// Where appends a list predicates to the CommentUpdate builder.
+func (_u *CommentUpdateOne) Where(ps ...predicate.Comment) *CommentUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (cuo *CommentUpdateOne) Select(field string, fields ...string) *CommentUpdateOne {
-	cuo.fields = append([]string{field}, fields...)
-	return cuo
+func (_u *CommentUpdateOne) Select(field string, fields ...string) *CommentUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Comment entity.
-func (cuo *CommentUpdateOne) Save(ctx context.Context) (*Comment, error) {
-	var (
-		err  error
-		node *Comment
-	)
-	if len(cuo.hooks) == 0 {
-		if err = cuo.check(); err != nil {
-			return nil, err
-		}
-		node, err = cuo.sqlSave(ctx)
-	} else {
-		var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
-			mutation, ok := m.(*CommentMutation)
-			if !ok {
-				return nil, fmt.Errorf("unexpected mutation type %T", m)
-			}
-			if err = cuo.check(); err != nil {
-				return nil, err
-			}
-			cuo.mutation = mutation
-			node, err = cuo.sqlSave(ctx)
-			mutation.done = true
-			return node, err
-		})
-		for i := len(cuo.hooks) - 1; i >= 0; i-- {
-			if cuo.hooks[i] == nil {
-				return nil, fmt.Errorf("ent: uninitialized hook (forgotten import ent/runtime?)")
-			}
-			mut = cuo.hooks[i](mut)
-		}
-		v, err := mut.Mutate(ctx, cuo.mutation)
-		if err != nil {
-			return nil, err
-		}
-		nv, ok := v.(*Comment)
-		if !ok {
-			return nil, fmt.Errorf("unexpected node type %T returned from CommentMutation", v)
-		}
-		node = nv
-	}
-	return node, err
+func (_u *CommentUpdateOne) Save(ctx context.Context) (*Comment, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cuo *CommentUpdateOne) SaveX(ctx context.Context) *Comment {
-	node, err := cuo.Save(ctx)
+func (_u *CommentUpdateOne) SaveX(ctx context.Context) *Comment {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -368,21 +339,21 @@ func (cuo *CommentUpdateOne) SaveX(ctx context.Context) *Comment {
 }
 
 // Exec executes the query on the entity.
-func (cuo *CommentUpdateOne) Exec(ctx context.Context) error {
-	_, err := cuo.Save(ctx)
+func (_u *CommentUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cuo *CommentUpdateOne) ExecX(ctx context.Context) {
-	if err := cuo.Exec(ctx); err != nil {
+func (_u *CommentUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cuo *CommentUpdateOne) check() error {
-	if v, ok := cuo.mutation.Text(); ok {
+func (_u *CommentUpdateOne) check() error {
+	if v, ok := _u.mutation.Text(); ok {
 		if err := comment.TextValidator(v); err != nil {
 			return &ValidationError{Name: "text", err: fmt.Errorf(`ent: validator failed for field "Comment.text": %w`, err)}
 		}
@@ -390,23 +361,17 @@ func (cuo *CommentUpdateOne) check() error {
 	return nil
 }
 
-func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err error) {
-	_spec := &sqlgraph.UpdateSpec{
-		Node: &sqlgraph.NodeSpec{
-			Table:   comment.Table,
-			Columns: comment.Columns,
-			ID: &sqlgraph.FieldSpec{
-				Type:   field.TypeInt,
-				Column: comment.FieldID,
-			},
-		},
+func (_u *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
-	id, ok := cuo.mutation.ID()
+	_spec := sqlgraph.NewUpdateSpec(comment.Table, comment.Columns, sqlgraph.NewFieldSpec(comment.FieldID, field.TypeInt))
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Comment.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := cuo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, comment.FieldID)
 		for _, f := range fields {
@@ -418,42 +383,26 @@ func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err e
 			}
 		}
 	}
-	if ps := cuo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cuo.mutation.Name(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldName,
-		})
+	if value, ok := _u.mutation.Name(); ok {
+		_spec.SetField(comment.FieldName, field.TypeString, value)
 	}
-	if value, ok := cuo.mutation.Text(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldText,
-		})
+	if value, ok := _u.mutation.Text(); ok {
+		_spec.SetField(comment.FieldText, field.TypeString, value)
 	}
-	if value, ok := cuo.mutation.IP(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeString,
-			Value:  value,
-			Column: comment.FieldIP,
-		})
+	if value, ok := _u.mutation.IP(); ok {
+		_spec.SetField(comment.FieldIP, field.TypeString, value)
 	}
-	if value, ok := cuo.mutation.Created(); ok {
-		_spec.Fields.Set = append(_spec.Fields.Set, &sqlgraph.FieldSpec{
-			Type:   field.TypeTime,
-			Value:  value,
-			Column: comment.FieldCreated,
-		})
+	if value, ok := _u.mutation.Created(); ok {
+		_spec.SetField(comment.FieldCreated, field.TypeTime, value)
 	}
-	if cuo.mutation.FilmCleared() {
+	if _u.mutation.FilmCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -461,15 +410,12 @@ func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err e
 			Columns: []string{comment.FilmColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.FilmIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.FilmIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -477,10 +423,7 @@ func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err e
 			Columns: []string{comment.FilmColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: &sqlgraph.FieldSpec{
-					Type:   field.TypeInt,
-					Column: movie.FieldID,
-				},
+				IDSpec: sqlgraph.NewFieldSpec(movie.FieldID, field.TypeInt),
 			},
 		}
 		for _, k := range nodes {
@@ -488,10 +431,10 @@ func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err e
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Comment{config: cuo.config}
+	_node = &Comment{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, cuo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{comment.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -499,5 +442,6 @@ func (cuo *CommentUpdateOne) sqlSave(ctx context.Context) (_node *Comment, err e
 		}
 		return nil, err
 	}
+	_u.mutation.done = true
 	return _node, nil
 }
